@@ -526,6 +526,8 @@
     /* a gap's own Add to this day is the header's now. In its place, a past day with nothing logged offers No BM that
        day in one tap (undo in the toast): for someone who goes once or twice a week, most empty days are just that,
        and logging it keeps FloraScore going (it needs a BM, or No BM, on 2 of the last 3 days) */
+    /* a past day with nothing logged says so once, in its body: its header drops the count, which would say it again */
+    if (!x.logged && !isT) h = h.replace(/(<div class="ap-hd-t">[\s\S]*?<\/div>)<span class="ap-k">[^<]*<\/span>/, "$1");
     const nobmDay = `<button type="button" class="ap-tl-nobm vr-cp-nobm" data-act="vr-cp-nobm" data-v="${sel}">${ic("nobm")}<span><b>No BM ${esc(onDay(sel))}?</b><em>Log it, so the day doesn't read as a gap</em></span></button>`;
     h = h.replace(/(<div class="ap-hd-gap">[\s\S]*?<\/p>)\s*<button\b[\s\S]*?<\/button>/, (m, a) => `${a}${isT ? "" : nobmDay}`);
     if (isT && f.pending) h = h.replace(/<p class="ap-hd-none">[^<]*<\/p>/, () => cpLog(M, V));
