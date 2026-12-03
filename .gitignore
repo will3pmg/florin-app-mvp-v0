@@ -5,3 +5,4 @@ shots/
 
 # Figma layer carriers and trees (rebuilt by handoff/figma-layers.js)
 handoff/figma/out/
+handoff/prd/out/render/
