@@ -331,13 +331,14 @@ decision = { opts: [{ v, name?, is, why, not }], rec: { v | [v, v], short?, text
   a week of day tabs Monday to Sunday drawn with the Rings week card's own marks (`FLOOKS` rings `.marks`: `ring`,
   `legend`, inside `.lk-rings .rg-marks`), each day's reading from the calendar's `cellOf`, a day with nothing logged
   its date alone in Ink 3, no ring and no "+ Add" (Will, Nov 12: someone who goes once or twice a week saw five Add
-  pills a week; a tap picks it, as any day, and the day then offers Add and, for a past day, No BM that day in one tap,
+  pills a week; a tap picks it, as any day, and a past day then offers No BM that day in one tap,
   `vr-cp-nobm`, with undo), one header row (an arrow a week back, the
   month short, "Oct 2026", a button to History's calendar on that day when History is Calendar, the legend's info
   button, "Today" when off this week, an arrow a week on: nothing comes and goes on a row of its own), a swipe across
   the row stepping a week, the legend of the marks on show (never "Nothing logged") folded behind the info button
   (open before day 14), and on Free the calendar's membership line when a held day is on show; the check-in as one row
-  when it's due (Start, Skip); the day picked through `RU.historyDay` (the tabs' panel) with Add where the count was,
+  when it's due (Start, Skip); the day picked through `RU.historyDay` (the tabs' panel) with its count and no Add pill (Will, Nov 19: the tab bar's
+  plus logs for the day picked),
   its `L.dayWhy` line across the width, its logs one line each (`RU.entryRow` while Compact draws: the word and what
   was picked, never the stock line; a meal's words and a note keep theirs), the BM tiles on today with nothing logged
   (the BM logging decision's way) and No BM today in the evening, as Score first offers it; then the check-in's result

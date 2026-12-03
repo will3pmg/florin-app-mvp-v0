@@ -4565,7 +4565,8 @@ const ok = (cond, what) => { console.log(`${cond ? "  ✓" : "  ✗"} ${what}`);
     const lg2 = await c.evaluate(() => !document.querySelector(".rx-stage .ap-rx .vr-cpw-lgw").hidden);
     ok(lg1.open && lg1.exp === "true" && lg1.focus === "vr-cp-lg" && lg1.items > 0 && !lg2, `compact: the info button by the month opens the legend (${lg1.items} items) and folds it again, focus kept on it`);
 
-    /* 5. tapping a day shows that day as History draws it (its name, its line, its rows), with Add where the count was;
+    /* 5. tapping a day shows that day as History draws it (its name, its line, its rows, its count), with no Add pill
+       (Will, Nov 19: the plus in the tab bar logs for the day picked);
        an empty day is only picked (no sheet), and says nothing logged once; focus stays on the day and the pick is said.
        Its logs are one line each: a BM never carries the line that explains its word */
     const tap = await c.evaluate(async () => {
@@ -4581,29 +4582,26 @@ const ok = (cond, what) => { console.log(`${cond ? "  ✓" : "  ✗"} ${what}`);
         const add = box.querySelector('.ap-hd-h .vr-cp-add[data-act="plus-day"]'), why = (box.querySelector(".ap-hd-why") || {}).textContent || "", whyRef = (ref.querySelector(".ap-hd-why") || {}).textContent || "";
         const stock = x.logged ? x.entries.filter((e) => e.kind === "bm").some((e) => [...box.querySelectorAll(`[data-act="edit"][data-id="${e.id}"] em`)].some((m) => m.textContent === L.formLine(e, V.form))) : false;
         const nothing = (box.textContent.match(/Nothing logged/g) || []).length;
-        out.push({ d: el, ok: !api.top() && focusOk && box.querySelector("h2").textContent === RU.dayName(el) && why === whyRef && JSON.stringify(rows) === JSON.stringify(want) && !!add && +add.dataset.v === el && !box.querySelector(".ap-hd-h > .ap-k") && !box.querySelector('.ap-hd-gap [data-act="plus-day"]') && !stock && (!empty || nothing === 1) && document.querySelector(`.rx-stage .ap-rx .vr-cpw-d[data-v="${el}"]`).getAttribute("aria-selected") === "true" && say.startsWith(`${RU.dayName(el)}: `), h: box.querySelector("h2").textContent, n: rows.length, say, empty, stock, nothing });
+        out.push({ d: el, ok: !api.top() && focusOk && box.querySelector("h2").textContent === RU.dayName(el) && why === whyRef && JSON.stringify(rows) === JSON.stringify(want) && !add && !box.querySelector('.ap-hd-gap [data-act="plus-day"]') && !stock && (!empty || nothing === 1) && document.querySelector(`.rx-stage .ap-rx .vr-cpw-d[data-v="${el}"]`).getAttribute("aria-selected") === "true" && say.startsWith(`${RU.dayName(el)}: `), h: box.querySelector("h2").textContent, n: rows.length, say, empty, stock, nothing });
       }
       return out;
     });
-    ok(tap.length === 7 && tap.every((t) => t.ok), `compact: tapping each day of the week shows that day as History draws it, with Add where the count was and its logs one line each; an empty day is picked, opens nothing and says nothing logged once; focus stays on the day and it's said (${tap.filter((t) => !t.ok).map((t) => `${t.h} ${t.n} "${t.say}" stock ${t.stock} nothing ${t.nothing}`).join("; ") || tap.map((t) => `${t.h}: ${t.empty ? "empty" : t.n}`).join(", ")})`);
+    ok(tap.length === 7 && tap.every((t) => t.ok), `compact: tapping each day of the week shows that day as History draws it, with no Add pill and its logs one line each; an empty day is picked, opens nothing and says nothing logged once; focus stays on the day and it's said (${tap.filter((t) => !t.ok).map((t) => `${t.h} ${t.n} "${t.say}" stock ${t.stock} nothing ${t.nothing}`).join("; ") || tap.map((t) => `${t.h}: ${t.empty ? "empty" : t.n}`).join(", ")})`);
     /* History keeps its full rows from the same renderer: the line that explains the word is still there */
     const histRows = await c.evaluate(() => { const L = window.FLORIN_LOGS, RU = window.FLORIN_RUI, api = window.FLORIN_EXT.api, M = api.M(), V = api.V(), x = L.day(M, L.TODAY), e = x.entries.find((y) => y.kind === "bm"); const h = document.createElement("div"); h.innerHTML = RU.historyDay(M, V, x); return !!e && [...h.querySelectorAll(`[data-act="edit"][data-id="${e.id}"] em`)].some((m) => m.textContent === L.formLine(e, V.form)); });
     /* the day's line runs the full width of the header, under the name and Add */
     const lineW = await c.evaluate(() => { const h = document.querySelector(".rx-stage .ap-rx .vr-cp-day .ap-hd-h"), w = h && h.querySelector(".ap-hd-why"); return w ? Math.round(w.getBoundingClientRect().width / (h.getBoundingClientRect().width - 8) * 100) : 0; });
     ok(histRows && lineW >= 95, `compact: History keeps a BM's full row (the line that explains its word), and Compact's day line runs the header's full width (${lineW}%)`);
-    /* Add on a past day opens plus for that day */
+    /* a past day picked: the tab bar's plus logs for it */
     const pastD = tap[2].d;
     await cclick(`.vr-cpw-d[data-v="${pastD}"]`);
-    await cclick(".vr-cp-day .vr-cp-add");
-    const addTo = await c.evaluate(() => { const t = window.FLORIN_EXT.api.top(); return { type: t && t.type, d: t && t.st ? t.st.d : null }; });
-    await c.keyboard.press("Escape"); await cw();
     /* with that day still picked, plus from the tab bar offers it, in place of Log for an earlier day, and opens for it */
     await c.evaluate(() => document.querySelector(".rx-stage .ap-rx .ap-tb-plus").click()); await cw();
     const offer = await c.evaluate((d) => { const b = document.querySelector('.rx-stage .ap-rx .ap-o:last-child .ap-psh-ago'); return { act: b && b.dataset.act, v: b && +b.dataset.v, t: b ? b.textContent.trim() : "", earlier: !!document.querySelector('.rx-stage .ap-rx .ap-o:last-child [data-act="plus-earlier"]'), want: window.FLORIN_RUI.dayName(d) }; }, pastD);
     await cclick('.ap-o:last-child .ap-psh-ago');
     const forDay = await c.evaluate(() => { const t = window.FLORIN_EXT.api.top(); return { type: t && t.type, d: t && t.st ? t.st.d : null }; });
     await c.keyboard.press("Escape"); await cw();
-    ok(addTo.type === "plus" && addTo.d === pastD && offer.act === "plus-day" && offer.v === pastD && !offer.earlier && (offer.t === `Log for ${offer.want}` || offer.t === "Log for yesterday") && forDay.type === "plus" && forDay.d === pastD, `compact: Add on a past day opens plus for that day; with it picked, plus offers "${offer.t}" in place of Log for an earlier day, and opens for that day (${forDay.type}, day ${forDay.d})`);
+    ok(offer.act === "plus-day" && offer.v === pastD && !offer.earlier && (offer.t === `Log for ${offer.want}` || offer.t === "Log for yesterday") && forDay.type === "plus" && forDay.d === pastD, `compact: with a past day picked, plus offers "${offer.t}" in place of Log for an earlier day, and opens for that day (${forDay.type}, day ${forDay.d})`);
 
     /* 5b. the strip says "Today" by its name while another day is picked, never on today */
     const stripToday = await c.evaluate(() => ({ off: (document.querySelector(".rx-stage .ap-rx .vr-cp-sc h2") || {}).textContent }));
@@ -4820,7 +4818,7 @@ const ok = (cond, what) => { console.log(`${cond ? "  ✓" : "  ✗"} ${what}`);
       if (gap != null) {
         q(`.vr-cpw-d[data-v="${gap}"]`).click(); await wait();
         out.gapPlus = !!api.top(); out.gapSel = VR.cpSel(M) === gap;
-        out.gapAdd = !!q(`.vr-cp-day .vr-cp-add[data-v="${gap}"]`);
+        out.gapAdd = !q(".vr-cp-day .vr-cp-add");
         /* Nov 12: the empty past day offers No BM that day; a tap logs it, the day reads as logged, focus stays on its
            tab, and the toast's Undo takes it back */
         const nb = q(`.vr-cp-day [data-act="vr-cp-nobm"][data-v="${gap}"]`);
@@ -4853,7 +4851,7 @@ const ok = (cond, what) => { console.log(`${cond ? "  ✓" : "  ✗"} ${what}`);
       out.dup = M.days.map((x) => VR.cellOf(M, V, x.d, first, "all").label).filter((t) => /no BM, no BM/i.test(t)).length;
       return out;
     });
-    ok(sw.gap != null && !sw.gapPlus && sw.gapSel && sw.gapAdd && sw.gapNo && sw.noLogged && sw.noUndo && sw.saved && sw.after === sw.today && sw.rows === sw.want && sw.off && sw.back && !sw.dup, `compact, Sarah: an empty day (${sw.gap}) is picked and opens nothing, with Add at its top and No BM that day, which logs it and undoes; with Wednesday picked, a BM saved from the plus button moves the pick to today with its ${sw.rows} logs; "Today" comes back from two weeks back; no label says "no BM" twice (${JSON.stringify(sw)})`);
+    ok(sw.gap != null && !sw.gapPlus && sw.gapSel && sw.gapAdd && sw.gapNo && sw.noLogged && sw.noUndo && sw.saved && sw.after === sw.today && sw.rows === sw.want && sw.off && sw.back && !sw.dup, `compact, Sarah: an empty day (${sw.gap}) is picked and opens nothing, with no Add pill and No BM that day, which logs it and undoes; with Wednesday picked, a BM saved from the plus button moves the pick to today with its ${sw.rows} logs; "Today" comes back from two weeks back; no label says "no BM" twice (${JSON.stringify(sw)})`);
     await cset("data", "est");
 
     /* 13c. the No BM sheet over Compact lights Home: Compact in Screens, not Score first's row */

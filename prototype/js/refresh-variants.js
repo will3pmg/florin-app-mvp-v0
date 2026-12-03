@@ -298,7 +298,7 @@
         calendar's own line offering what membership adds whenever such a day is on show
      4. the weekly check-in, when it's due: one row (the plus menu's), Start and Skip, in place of the card
      5. the day picked (today by default), drawn by RU.historyDay as History draws it (its mark left to the row above),
-        as the tabs' panel: Add at the top where History counts the entries, its line under the name across the whole
+        as the tabs' panel: its count where History counts the entries (no Add pill since Nov 19: plus logs for the day picked), its line under the name across the whole
         width, and its logs one line each (RU.entryRow, dense: the form's word and the details the person picked,
         without the stock line that explains the word; a meal's own words and a note the person wrote keep their
         line). Today with nothing logged offers the BM tiles (the BM logging decision's way), and No BM today in the
@@ -521,10 +521,8 @@
     let h;
     DENSE++;
     try { h = RU.historyDay(M, V, x); } finally { DENSE--; }
-    const add = `<button type="button" class="vr-cp-add" data-act="plus-day" data-v="${sel}" aria-label="${esc(`Add to ${addTo(sel)}`)}">${ic("plus")}Add</button>`;
-    /* the count is the first .ap-k after the day's name and line */
-    const t0 = h.indexOf('<div class="ap-hd-t">'), k0 = t0 < 0 ? -1 : h.indexOf('<span class="ap-k">', t0), k1 = k0 < 0 ? -1 : h.indexOf("</span>", k0);
-    if (k0 >= 0 && k1 >= 0) h = `${h.slice(0, k0)}${add}${h.slice(k1 + 7)}`;
+    /* no Add pill in the day's header (Will, Nov 19: the +add button is gone from the home screen). Logging goes
+       through the tab bar's plus, which logs for the day picked. The day's count stays where it was */
     /* a gap's own Add to this day is the header's now. In its place, a past day with nothing logged offers No BM that
        day in one tap (undo in the toast): for someone who goes once or twice a week, most empty days are just that,
        and logging it keeps FloraScore going (it needs a BM, or No BM, on 2 of the last 3 days) */

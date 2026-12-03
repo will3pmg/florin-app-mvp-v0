@@ -342,7 +342,7 @@ under a short FloraScore strip, for getting around more than for reading:
   Ink 3 not counted or logged, and a Teal ring for a day noted for a clinician; a day with nothing logged is its date
   alone in Ink 3 (today's in Ink 2), as on the week card since Nov 12. A Teal square under a day with symptoms. The day
   picked sits on Card 2 inside an Ink edge, so it shows on dark, where Card 2 is close to the card; never Plum or Ray.
-- **A past day with nothing logged, picked:** its name with Add at the top, "Nothing logged this day.", then one row,
+- **A past day with nothing logged, picked:** its name (no Add pill since Nov 19: the tab bar's plus logs for the day picked), "Nothing logged this day.", then one row,
   "No BM on Friday, Oct 9?" with "Log it, so the day doesn't read as a gap" (`vr-cp-nobm`): one tap logs No BM for
   that day at 9 PM, as plus's Log no BM that day does, the day redraws as logged, and the toast's Undo takes it back.
   For someone who goes once or twice a week most empty days are just that, and FloraScore needs a BM, or No BM, on 2
