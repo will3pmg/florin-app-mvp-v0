@@ -4670,7 +4670,9 @@ const ok = (cond, what) => { console.log(`${cond ? "  ✓" : "  ✗"} ${what}`);
         await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: box.x, y: box.y }] });
         for (let k = 1; k <= 6; k++) await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: box.x + (dx * k) / 6, y: box.y + 2 }] });
         await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
-        await tp.waitForTimeout(400);
+        /* Chromium (from late Nov) holds a tap that comes within about half a second of a scripted swipe and sends no
+           click for it; a person lifts and taps again more slowly than that, so the check waits as a person would */
+        await tp.waitForTimeout(900);
       };
       await swipe(120); const s1 = await sel();
       await swipe(-120); const s2 = await sel();
