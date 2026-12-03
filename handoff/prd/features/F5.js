@@ -7,7 +7,7 @@ module.exports = {
     ["FloraScore stays at the top, read against the person's own usual range, so the one number is always in view."],
     ["A quiet week shouldn't read as a list of things undone. Someone who goes once or twice a week sees dates, not five Add buttons.", "Will, Nov 12 and 19."]
   ],
-  what: "Today opens on a short FloraScore strip, then this week as a row of seven days, then the day picked (today first) with its logs one line each. A due check-in is one row. Logging happens from the plus button in the tab bar, which logs for the day picked.",
+  what: "Today opens on a short FloraScore strip, then this week as a row of seven days, then the day picked (today first) with its logs one line each. A due check-in is one row. Logging happens from the plus button in the tab bar; with a past day picked, plus offers to log for that day.",
   how: [
     ["Top", "A greeting by time of day with the first name, \"Good evening, Sarah\". The avatar opens Profile."],
     ["FloraScore strip", "Today's FloraScore as a button to its page. The week's change in one sentence, \"This week's average is 3 above last week's.\" A thin bar of the usual range with today's dot, labelled \"Your usual 74 to 82\". An Insights button. While another day is picked, the label reads \"FloraScore · Today\"."],
@@ -22,7 +22,7 @@ module.exports = {
     ]],
     ["Check-in row", "Only when due: \"Weekly check-in\", \"Due tonight · about a minute\", Start and Skip."],
     ["The day picked", "Today by default. Its name, one line on how it sat against the usual (\"Within your usual timing, BM count and forms.\"), its count, and its logs one line each: time, mark, word and details. A log opens to edit."],
-    ["Logging", "The plus button logs for the day picked (\"Log for Friday, Oct 9\" in place of \"Log for an earlier day\"). Today with nothing logged shows the BM tiles; from 5 PM, \"No BM today?\". A past day with nothing logged offers \"No BM on Friday, Oct 9?\" in one tap, with Undo."],
+    ["Logging", "Plus opens on today, so a BM that just happened is never filed on the wrong day. With a past day picked, its last row reads \"Log for Friday, Oct 9\" in place of \"Log for an earlier day\" (F2). Today with nothing logged shows the BM tiles and, from 5 PM, \"No BM today\". A past day with nothing logged offers \"No BM on Friday, Oct 9?\" in one tap, with Undo."],
     ["Fine print", "\"Florin Health shows patterns in your own data. It doesn't diagnose, treat or prevent any condition. If a symptom is new for you or keeps showing up, talk to a clinician.\""]
   ],
   howNote: "Example values are the demo's, for Sarah with 12 weeks of logs. Every one is computed from the person's own logs.",
@@ -44,7 +44,7 @@ module.exports = {
     "The week runs Monday to Sunday; the arrows stop at the first week and this week; a swipe steps one week.",
     "Each day's mark matches its reading in the table above. A day with nothing logged shows its date only.",
     "Tapping a day shows it below without a sheet; focus stays on it, and a screen reader hears its reading.",
-    "With a past day picked, plus logs to that day, and the new log shows under it after saving.",
+    "With a past day picked, plus still opens on today and offers \"Log for <that day>\"; a log saved there shows under that day.",
     "\"No BM on <day>?\" logs No BM in one tap, the day's mark updates, and Undo removes it.",
     "With no score, the strip shows \"No score\" and the rule, and never a week's change.",
     "With a sign for a clinician today, the Teal note shows and the bar is hidden.",
@@ -57,8 +57,7 @@ module.exports = {
     "Streaks. Florin doesn't reward logging, and a broken streak reads as a failure."
   ],
   open: [
-    ["Is a Gold ring, with the day's line a tap away, enough without a sentence on what stood out?", "Will, after the focus test."],
-    ["For someone who goes once or twice a week, should onboarding ask how often they usually go, and offer a nightly No BM reminder?", "Will."]
+    ["Is a Gold ring, with the day's line a tap away, enough without a sentence on what stood out?", "Will, after the focus test."]
   ],
   refs: {
     proto: "Screens, Home: Compact.",

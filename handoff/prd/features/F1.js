@@ -7,19 +7,19 @@ module.exports = {
     ["A usual BM takes two taps, plus and a tile, so logging every day stays easy.", "Will's pick, Quick tiles and form, Nov 7."],
     ["Seven plain words of our own, no numbers. Each stores a step from 1 to 7, so a clinician report can show the number once we have a licence.", "Will's pick, Consistency C, Nov 7."]
   ],
-  what: "Plus opens on the BM, with seven tiles from Pellets to Watery. After the person's first five BMs, a tile saves the BM at once, with Add details and Undo; before that, and for an earlier day, a tile opens Log a BM with it picked. The form holds when, the word, optional details and a note, and a flag for blood, mucus or a black stool opens the clinician note.",
+  what: "Plus opens on the BM, with seven tiles from Pellets to Watery. After the person's first five BMs, a tile saves at once, with Add details and Undo; before that, a tile opens Log a BM with it picked. The form holds when, the word, optional details and a note; a flag for blood, mucus or a black stool opens the clinician note.",
   how: [
-    ["Plus menu", "BM comes first: \"Tap one to log it now. Add details after.\" (before five BMs: \"Tap the closest one, then Save. Details are optional.\"). Seven tiles, \"Harder\" to \"Looser\", with \"How to pick\". Under them, \"Last BM today: 7:42 AM\". The same tiles sit on Today while nothing is logged (F5)."],
-    ["The seven words", [
+    ["Plus menu", "BM comes first: \"Tap one to log it now. Add details after.\" Seven tiles, \"Harder\" to \"Looser\", with \"How to pick\". Under them, \"Last BM today: 7:42 AM\"."],
+    ["How to pick, the seven words", [
       ["Pellets", "\"Very hard and dry\""],
       ["Hard", "\"One piece, hard and uneven\""],
       ["Firm", "\"One piece, firm\""],
       ["Formed", "\"One piece, soft, holds its shape\""],
       ["Soft", "\"Soft, breaks apart easily\""],
       ["Loose", "\"Very soft, barely holds a shape\""],
-      ["Watery", "\"No shape at all\". How to pick lists all seven lines: \"Seven steps, from hardest to loosest. Pick the closest one; it doesn't need to be exact.\""]
+      ["Watery", "\"No shape at all\""]
     ]],
-    ["One-tap save", "From the fifth BM logged, a tile on plus saves a BM for now and closes plus: \"BM saved. Formed at 7:40 PM.\" with Add details and Undo. Add details opens \"Edit BM\" at the details. Today only."],
+    ["One-tap save", "From the fifth BM logged, a tile on plus saves a BM at the current time and closes plus: \"BM saved. Formed at 7:40 PM.\" with Add details and Undo. Add details opens \"Edit BM\" at the details. Today only."],
     ["Log a BM (the form)", "When: the day (a week back) and the time, now by default. Consistency: the tiles, then the picked word's line, \"Loose · Very soft, barely holds a shape\". \"Save BM\" is off until a tile is picked; tapping it says \"Tap the closest one above to save\" and moves focus to the tiles."],
     ["Details, all optional", "Shown under the tiles, no tap to open. How it went: Sudden urge to go, Had to strain, Didn't feel finished, Burning. How long: Under 5 min, 5 to 10 min, Over 10 min. Noticed any of these?: Blood, Mucus, Black or tar-like. Note: \"Anything else? Optional\"."],
     ["A flag or a sign", "Ticking a flag adds \"After you save, we'll show when to talk to a clinician. Florin won't try to read this.\" Saving with a flag, or a note that names a sign (\"It looked like tar\"), opens \"Saved, with a note\" in place of the message (F14)."],
@@ -30,7 +30,7 @@ module.exports = {
   states: [
     ["First five BMs", "A tile opens Log a BM with it picked, and plus says \"Tap the closest one, then Save. Details are optional.\""],
     ["An earlier day", "A tile always opens the form, for that day, its time set to the middle of the person's usual window (8 AM before day 14). See F2."],
-    ["A sign for a clinician", "The clinician note opens instead of the message, with Undo this log. The row carries a Teal \"Noted\" chip."],
+    ["A sign for a clinician", "The clinician note opens in place of the message, with Undo this log (F14)."],
     ["Free", "The same as Member. Logging is free."],
     ["Dark", "The same layout. Every colour comes from the App colour token's Dark value."],
     ["Easy view on", "Plus is big labelled buttons, \"I had a BM\" first, and the form is four steps, one question each (F17). After five BMs a word still saves in one tap."]
@@ -44,8 +44,7 @@ module.exports = {
     "Plus opens with the BM first and seven tiles, Pellets to Watery, in that order.",
     "With fewer than five BMs logged in all, a tile opens Log a BM with that tile picked; from the fifth, a tile saves at once and plus closes.",
     "The one-tap message names the word and the time; Undo removes the BM, and Add details opens Edit BM at the details.",
-    "Save BM stays off until a tile is picked; tapping it shows the hint and moves focus to the tiles.",
-    "A BM saves with only a tile picked; every detail and the note are optional.",
+    "Save BM stays off until a tile is picked, and then saves with nothing else filled in; tapped while off, it shows the hint and moves focus to the tiles.",
     "Saving with Blood, Mucus or Black or tar-like, or a note like \"It looked like tar\", opens Saved, with a note. \"After black coffee\" doesn't.",
     "A BM saved on a day with No BM replaces it, and the message says so.",
     "Tapping a log opens Edit BM with its values; changing the day moves it; Delete this BM removes it, with Undo.",

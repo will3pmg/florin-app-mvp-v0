@@ -21,7 +21,7 @@ module.exports = {
   howNote: "Example values are the demo's, for Sarah with 12 weeks of logs at 7:40 PM.",
   states: [
     ["Nothing picked", "How strong and How long are hidden, and Save is off with its hint."],
-    ["No strength given", "The log saves without one. Everywhere it's read, it says \"strength not said\", never mild."],
+    ["No strength given", "The log saves; its row shows no strength, and Insights and Ask Florin say \"strength not said\", never mild."],
     ["A sign for a clinician", "The clinician note opens in place of the message, with Undo this log (F14)."],
     ["Free", "The same as Member. Logging is free."],
     ["Dark", "The same layout. Every colour comes from the App colour token's Dark value."],

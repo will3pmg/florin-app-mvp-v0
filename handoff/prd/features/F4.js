@@ -9,11 +9,12 @@ module.exports = {
   ],
   what: "The meal row in plus opens one box for the day with a big microphone: say or type what you ate, and Florin picks out the foods it counts. With membership, Add a photo lists the foods in a photo as chips to check before saving. Meals never move FloraScore; Insights looks at them for possible patterns once they're logged on most days (F12).",
   how: [
-    ["Voice", "Plus: \"What you ate\", \"Say it or type it\". The sheet: \"The whole day in one go is enough. Florin picks out the foods.\" A big microphone: \"Tap and say what you ate\", \"Listening\" while on (a tap stops it), then \"Got it. Change anything below.\" The words land in the box after anything there, and its label turns from \"Or type it\" to \"What you said\"."],
+    ["Entry point", "Plus: \"What you ate\", \"Say it or type it\". The sheet, \"What you ate\", opens on \"The whole day in one go is enough. Florin picks out the foods.\""],
+    ["Voice", "A big microphone: \"Tap and say what you ate\", \"Listening\" while on (a tap stops it), then \"Got it. Change anything below.\" The words land in the box after anything there, and its label turns from \"Or type it\" to \"What you said\"."],
     ["The box", "Placeholder \"For example: oatmeal and coffee, a chicken salad, pizza for dinner\". Under it, Counted: each food Florin recognizes, with its count, \"Pizza · 26 in 90 days\". Florin knows a list of foods and their other names (porridge counts as oatmeal, a latte as coffee)."],
     ["What the count says", [
       ["No food yet", "\"Florin counts each food it recognizes. Once one comes up 5 times in 90 days, Insights can look for a possible pattern in what tends to follow it.\""],
-      ["A food at 5", "\"Pizza has now come up 5 times in 90 days. Insights can look for a possible pattern in what tends to follow it.\""],
+      ["A food at 5", "\"<Food> has now come up 5 times in 90 days. Insights can look for a possible pattern in what tends to follow it.\" (\"have\" and \"them\" for a plural)"],
       ["Some under 5", "\"At 5 times in 90 days, Insights can look for a possible pattern.\""],
       ["All at 5 or more", "\"Insights already looks at these foods for possible patterns.\""],
       ["Meals on few days", "\"Florin counts these foods. Patterns need meals on most days, ordinary days too.\""]
@@ -21,13 +22,13 @@ module.exports = {
     ["Save", "When: the day (a week back) and the time, now by default (8:30 PM on an earlier day). Save is off until there's text: \"Say it or type it, then save\". \"Save what you ate\", then \"Saved what you ate today. 1 food counted.\" (or \"No foods counted from it.\"), with Undo."],
     ["A photo, members", "Above the box: \"Add a photo\", \"Florin picks out the foods for you to check\", opening the camera or library. \"A photo of your meal\" reads it (\"Reading your photo\", with Stop), then says \"Read from your photo. Check each one.\" and \"Florin sends the photo once to read it and doesn't keep it. Only the foods you confirm are saved.\""],
     ["Checking the foods", "\"Is this what you had?\": a chip per food, all kept, \"Tap one to take it out. Add anything Florin missed.\", and \"Something else\". \"Which meal\": Breakfast, Lunch, Dinner, Snack or drink, from the time until picked (\"From the time. Pick another if it was.\"). Then the time. Save names the meal: \"Save dinner\", then \"Dinner saved. 7:40 PM.\""],
-    ["Reading the photo", "One call to the model for plain food names: no amounts, brands, health words, or good and bad. What it can't name is counted, never guessed: \"Florin couldn't tell what one thing was. Add it if you know.\" The app checks each name again, taking out judgement words (\"healthy salmon\" is salmon) and leaving out a name with a number or an amount."]
+    ["Reading the photo", "One call to the model for plain food names: no amounts, brands, health words, or good and bad. What it can't name is counted, never guessed: \"Florin couldn't tell what one thing was. Add it if you know.\" The app checks each name again, taking out judgement words (\"indulgent pizza\" is pizza) and leaving out a name with a number or an amount."]
   ],
-  howNote: "Example values are the demo's (Sarah, 12 weeks, 7:40 PM). The demo plays a sample for the microphone and with Use a sample photo; the app uses the real ones.",
+  howNote: "Example values are the demo's (Sarah, 12 weeks, 7:40 PM). The demo plays samples for the microphone and the photo; the app uses the real ones.",
   states: [
     ["Meals on few days", "With meals on under 6 in 10 of the days logged in the last 90, the count says patterns need meals on most days (F12)."],
     ["Photo not read", "\"Florin didn't find a food or drink in this photo. Add what you had.\", or \"This photo couldn't be read. Add what you had, or close this and pick another photo.\" The box to add a food opens."],
-    ["Editing", "\"Edit what you ate\", \"Save changes\", \"Delete this entry\". No photo row."],
+    ["Editing", "A day's log opens \"Edit what you ate\"; a meal saved from a photo opens \"Edit meal\". Both have \"Save changes\" and \"Delete this entry\", and no photo row."],
     ["Free", "Saying or typing stays free. Add a photo reads \"With Florin membership\" with a lock, and opens the paywall headed \"Log a meal from a photo\", which lists the photo."],
     ["Dark", "The same layout. Every colour comes from the App colour token's Dark value."],
     ["Easy view on", "Plus says \"What I ate\". With Easy view's voice first on, the sheet starts listening as it opens (F17)."]
@@ -42,11 +43,10 @@ module.exports = {
     "The microphone puts what's said into the box, after anything typed, and the label reads What you said.",
     "Typing \"pizza for dinner\" shows Counted: Pizza with its 90-day count before saving; \"porridge\" counts as oatmeal.",
     "Saving says how many foods were counted, or \"No foods counted from it.\", with Undo, and the log shows on Today and History.",
-    "With meals on fewer than 6 in 10 logged days, the count says patterns need meals on most days.",
     "A member's Add a photo opens the phone's camera or library; on Free it shows the lock and opens the paywall.",
     "The photo sheet lists every food as a kept chip; a tap takes one out, Something else adds one, and Save is off with none kept.",
     "Which meal follows the time until picked, and Save saves a meal of that kind at that time.",
-    "No chip shows a number, an amount or a judgement word: a reply of \"healthy salmon\" shows as Salmon.",
+    "No chip shows a number, an amount or a judgement word: a reply of \"indulgent pizza\" shows as Pizza.",
     "Closing the photo sheet lets the photo go and saves nothing."
   ],
   notIn: [
