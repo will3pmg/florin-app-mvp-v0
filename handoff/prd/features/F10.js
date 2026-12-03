@@ -60,7 +60,6 @@ module.exports = {
     "The Rings morning dial for Timing (Will, Nov 8)."
   ],
   open: [
-    ["A past day with a sign for a clinician is still read and counted. Leave it out of every count, as today is?", "Will."]
   ],
   refs: {
     proto: "Screens, Insights, and Insights, free.",

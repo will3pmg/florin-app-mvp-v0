@@ -79,6 +79,15 @@ def main(path):
             for m in re.finditer(r"<w:" + tag + r"\b[^>]*?(?:/>|>.*?</w:" + tag + r">)", t, re.S): end = m.end()
         t = t[:end] + "<w:embedTrueTypeFonts/>" + t[end:] if end else re.sub(r"(<w:settings[^>]*>)", r"\1<w:embedTrueTypeFonts/>", t, count=1)
     open(st, "w", encoding="utf-8").write(t)
+    # bookmarks: docx-js gives every bookmark w:id="1", which Word's schema rejects; number each start and its end
+    dp = os.path.join(w, "document.xml")
+    d = open(dp, encoding="utf-8").read()
+    k = {"n": 0}
+    def renum(m):
+        if m.group(1) == "Start": k["n"] += 1
+        return f'<w:bookmark{m.group(1)}{m.group(2)}w:id="{k["n"]}"'
+    d = re.sub(r'<w:bookmark(Start|End)(\b[^>]*?)w:id="\d+"', renum, d)
+    open(dp, "w", encoding="utf-8").write(d)
     # rezip: [Content_Types].xml first, no folder entries
     out = path + ".tmp"
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:

@@ -55,8 +55,8 @@ module.exports = {
     "Sample answers or made-up content anywhere on Free."
   ],
   open: [
-    ["What does membership cost? The decisions sheet suggests under $10 a month.", "Will."],
-    ["Should a basic clinician report (the last 30 days of logs) and the start of a food check be free?", "Will."]
+    ["What does membership cost? The decisions sheet suggests under $10 a month.", "Will.", "first"],
+    ["Should a basic clinician report (the last 30 days of logs) and the start of a food check be free?", "Will.", "first"]
   ],
   refs: {
     proto: "Screens, Membership: The paywall, Insights, free, Ask Florin, free, and A photo of a meal, free.",

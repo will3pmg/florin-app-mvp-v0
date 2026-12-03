@@ -60,7 +60,7 @@ module.exports = {
     "Red. Signs are Teal, as context, in both themes."
   ],
   open: [
-    ["The report is a placeholder everywhere it's offered: what should it hold for a first visit, and when is it built?", "Will."],
+    ["The report is a placeholder everywhere it's offered: what should it hold for a first visit, and when is it built?", "Will.", "first"],
     ["A one-tap BM saves with no flag: enough for the people who need the flag most?", "Will."]
   ],
   refs: {

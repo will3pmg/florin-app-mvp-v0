@@ -49,7 +49,7 @@ module.exports = {
     "Greasy or oily, dropped for now."
   ],
   open: [
-    ["Are these the right six: Bloating, Belly pain, Cramping, Gas, Nausea and Low energy?", "Will."],
+    ["Are these the right six: Bloating, Belly pain, Cramping, Gas, Nausea and Low energy?", "Will.", "first"],
     ["FloraScore's comfort part counts a symptom logged without a strength like the lightest one. Right?", "Will."]
   ],
   refs: {

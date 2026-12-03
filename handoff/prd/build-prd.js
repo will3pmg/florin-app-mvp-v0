@@ -196,7 +196,7 @@ const SHAPE = [
   ["Rules", "What must never break here, beyond the rules every feature keeps."],
   ["Done when", "Numbered acceptance criteria QA can test without asking."],
   ["Not in this version", "What we decided to leave out, so nobody builds it by accident."],
-  ["Open questions", "At most two, each with who decides."],
+  ["Open questions", "At most two, each with who decides. \"Decide first\" marks the ten that hold up the build."],
   ["References", "The prototype screen, the Figma frame and the code to read."]
 ];
 children.push(
@@ -234,7 +234,7 @@ function prd(f, n) {
   out.push(h2("7", "Not in this version"));
   (f.notIn && f.notIn.length ? f.notIn.map((r) => bullet(r)) : [noneLine("Nothing set aside.")]).forEach((x) => out.push(x));
   out.push(h2("8", "Open questions"));
-  (f.open && f.open.length ? f.open.map(([q, who]) => bullet([run(q + (who ? " " : "")), ...(who ? [run(who, { italics: true, color: C.ink2 })] : [])])) : [noneLine()]).forEach((x) => out.push(x));
+  (f.open && f.open.length ? f.open.map(([q, who, first]) => bullet([...(first ? [run("Decide first. ", { bold: true, color: C.plum })] : []), run(q + (who ? " " : "")), ...(who ? [run(who, { italics: true, color: C.ink2 })] : [])])) : [noneLine()]).forEach((x) => out.push(x));
   out.push(h2("9", "References"));
   const r = f.refs || {};
   if (r.proto) out.push(bullet([run("Prototype: ", { bold: true }), link("Florin App Refresh", PROTO), run(`, ${r.proto}`)]));

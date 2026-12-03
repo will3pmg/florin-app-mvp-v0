@@ -49,7 +49,7 @@ module.exports = {
   ],
   open: [
     ["Fold the darker light Ink 3 back into the brand studio, the source of truth?", "Will, with the studio."],
-    ["The week card draws a day as a ring; the calendar, History and Easy draw a filled circle. One mark for every screen?", "Will."]
+    ["The week card draws a day as a ring; the calendar, History and Easy draw a filled circle. One mark for every screen?", "Will.", "first"]
   ],
   refs: {
     proto: "Every screen; Demo, Theme for Light and Dark; View, Ask button for the other styles.",

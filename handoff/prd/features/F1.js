@@ -58,7 +58,7 @@ module.exports = {
   ],
   open: [
     ["Add time buttons to the \"BM saved\" message (Just now, 30 min ago, 1 hr ago, Earlier), so a late one-tap log gets its time? Recommended, not built.", "Will."],
-    ["Which details stay? We'd keep the flag and Sudden urge to go, and drop Burning and Didn't feel finished first if the form feels long.", "Will."]
+    ["Which details stay? We'd keep the flag and Sudden urge to go, and drop Burning and Didn't feel finished first if the form feels long.", "Will.", "first"]
   ],
   refs: {
     proto: "Screens, Plus menu; Log a BM; Log a BM, details filled in; How to pick (i); After a flagged BM.",

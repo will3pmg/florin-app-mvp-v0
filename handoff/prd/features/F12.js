@@ -49,8 +49,7 @@ module.exports = {
     "Meals in FloraScore."
   ],
   open: [
-    ["The food check is designed only as far as its Start button. What does each day ask, and what does day 14 show?", "Will."],
-    ["Is the food check's start free, with its results in membership, as we suggest?", "Will."]
+    ["The food check is designed only as far as its Start button. What does each day ask, and what does day 14 show?", "Will."]
   ],
   refs: {
     proto: "Screens, Possible patterns and One pattern; Demo, Demo person's meals, Only with symptoms, for the held-back card.",

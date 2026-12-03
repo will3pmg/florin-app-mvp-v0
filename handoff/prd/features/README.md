@@ -15,7 +15,7 @@ same files for the short version. F5.js is the model: copy its shape.
 | rules | What must never break here, beyond the rules every feature keeps | 3 |
 | done | Acceptance criteria QA can test without asking | 6 to 10 |
 | notIn | What we decided to leave out | 3 |
-| open | `[[question, who decides], ...]` | 2 |
+| open | `[[question, who decides, "first"?], ...]`; "first" marks a question that holds up the build (the short version lists those) | 2 |
 | refs | `{ proto: "Screens, <row>.", figma: [page, node, what's there], code: "files" }` | |
 | brief | `{ line: one sentence, decided: what was decided, by whom and when }` for the short version | 1 sentence each |
 

@@ -15,6 +15,13 @@ const PROTO = "https://claude.ai/artifact/8Y7riZMHdzy5BqV4HXzeFB";
 const FIGMA = "https://www.figma.com/design/6lE1EmYO0KMkP7YYyxKEfz";
 const FULL = "https://github.com/will3pmg/florin-app-mvp-v0/blob/main/handoff/prd/out/florin-app-refresh-prd.docx";
 
+/* what the PRDs ask for that the prototype doesn't show yet (from the drafting, Dec 3) */
+const GAPS = [
+  ["F13", "Ask Florin on Free: the rule is one answer a week, with questions about seeing a doctor always answered. The prototype still locks the tab."],
+  ["F14", "The report for a clinician is offered in five places and not designed yet."],
+  ["F12", "The 14-day food check goes as far as its Start button."],
+  ["F18", "The paywall's line on what stays free leaves out History."]
+];
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const curl = (s) => String(s).replace(/"([^"]*)"/g, "“$1”").replace(/(\w)'(\w)/g, "$1’$2").replace(/(\s|^)'/g, "$1‘").replace(/'/g, "’");
 const t = (s) => esc(curl(s));
@@ -44,11 +51,20 @@ out.push(h2("Build order"));
   if (list) out.push(para(`<span style="${mono};font-size:9pt;color:${pr === "P0" ? C.plum : C.ink2};font-weight:700">${pr}</span>&nbsp;&nbsp;<span style="color:${C.ink3}">${esc(when)}:</span> ${t(list)}`));
 });
 
-/* the questions that are Will's */
-const asks = rows.flatMap((r) => ((PRD[r.id] && PRD[r.id].open) || []).filter(([, who]) => /^Will\b/.test(who || "")).map(([q, who]) => ({ r, q, who })));
-out.push(h2(`Needs your call (${asks.length})`));
+/* the questions that are Will's: the ones that hold up the build first, the rest counted */
+const all = rows.flatMap((r) => ((PRD[r.id] && PRD[r.id].open) || []).map(([q, who, first]) => ({ r, q, who: who || "", first: first === "first" })));
+const asks = all.filter((x) => x.first);
+const rest = all.filter((x) => !x.first);
+out.push(h2(`Decide first (${asks.length})`));
+out.push(para("These hold up the build. Each is in its PRD with the detail.", `color:${C.ink3};font-size:9.5pt`));
 out.push(`<ol style="${sans};font-size:10.5pt;line-height:1.45;color:${C.forest};margin:0;padding-left:18pt">` +
   asks.map(({ r, q, who }) => `<li style="margin:0 0 5pt 0"><span style="${mono};font-size:8.5pt;color:${C.teal}">${r.id}</span> <b style="font-weight:500">${t(r.name)}.</b> ${t(q)}${who !== "Will." ? ` <i style="color:${C.ink3}">${t(who.replace(/^Will,?\s*/, "").replace(/\.$/, ""))}.</i>` : ""}</li>`).join("") + "</ol>");
+const byF = {}; rest.forEach((x) => { byF[x.r.id] = (byF[x.r.id] || 0) + 1; });
+out.push(para(`${rest.length} smaller questions are open in the PRDs: ${Object.entries(byF).map(([id, n]) => `${id} (${n})`).join(", ")}.`, `color:${C.ink3};font-size:9.5pt;margin-top:6pt`));
+
+/* where the prototype stops short of the PRDs */
+out.push(h2("Where the prototype stops short"));
+out.push(`<ul style="${sans};font-size:10.5pt;line-height:1.45;color:${C.forest};margin:0;padding-left:18pt">` + GAPS.map(([id, s]) => `<li style="margin:0 0 4pt 0"><span style="${mono};font-size:8.5pt;color:${C.teal}">${id}</span> ${t(s)}</li>`).join("") + "</ul>");
 
 /* the features, a table per group */
 out.push(h2("The features"));

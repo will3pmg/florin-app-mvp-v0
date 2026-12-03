@@ -50,7 +50,7 @@ module.exports = {
     "Ask button styles A and C to F. They stay in the prototype to compare; B Compact is the component."
   ],
   open: [
-    ["On Free, what shows once the week's answer is used, and does a redirect or a \"yes\" count as that answer?", "Will."],
+    ["On Free, what shows once the week's answer is used, and does a redirect or a \"yes\" count as that answer?", "Will.", "first"],
     ["Show a model's answer only once it's checked, at the cost of a pause? Today it streams in and is replaced if it fails.", "Will."]
   ],
   refs: {
