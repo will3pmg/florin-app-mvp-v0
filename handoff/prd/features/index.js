@@ -17,7 +17,7 @@ module.exports = [
     ["F9", "Weekly check-in", "Four questions, about a minute, on a day the person picks. Never blocks logging.", "The one weekly reason to come back, decoupled from Insights (Will, Oct 12). Decision 5.", "Free", "P1"],
     ["F10", "Insights", "Cards for FloraScore, Trend, Your days, Timing, Frequency, Form, Symptoms, Check-in and Patterns, over 7, 30 or 90 days.", "Data that's easy to read, with an obvious way to go deeper (the brief's second goal). Will's picks, Nov 7 and 8.", "7 days Free; 30 and 90 Member", "P1"],
     ["F11", "Insight details", "A page per card: a state word, what moved it, and a day by day chart to scrub.", "Oura's depth in Florin's own design (Will, Nov 7).", "Member", "P1"],
-    ["F12", "Patterns and the food check", "Foods that tend to come before symptoms, held back until meals are logged on most days; a 14-day food check.", "Meals logged only on bad days make everyday foods look linked to symptoms.", "Member", "P2"]
+    ["F12", "Patterns and the food check", "What tends to follow a food or a late dinner, held back until meals are logged on most days; a 14-day food check.", "Meals logged only on bad days make everyday foods look linked to symptoms.", "Member", "P2"]
   ]],
   ["Help", [
     ["F13", "Ask Florin", "A chat that answers from the person's own logs, inside clear guardrails.", "Add chat (Will, Oct 12). Free gets one answer a week; questions about seeing a doctor are always answered.", "Member; 1 a week Free", "P1"],

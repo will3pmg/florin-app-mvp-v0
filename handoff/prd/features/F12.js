@@ -4,7 +4,7 @@ module.exports = {
   priority: "P2", plan: "Member", status: "Decided; food check Proposed", depends: "F3, F4, F6, F10",
   why: [
     ["People want to know whether a food tends to come before a change. Florin answers from their own logs, comparing the days after a food with their other days."],
-    ["Meals written down only on days with symptoms leave no ordinary days to compare with, so everyday foods look linked to symptoms. In testing, toast passed for Sarah on that alone.", "Will, Oct 14: meals get logged when people are having issues."],
+    ["Meals written down only on days with symptoms leave no ordinary days to compare with, so everyday foods look linked to symptoms.", "Will, Oct 14: meals get logged when people are having issues."],
     ["Florin runs twenty or more checks at once, so a loose bar names foods by chance. The bar is high on purpose."]
   ],
   what: "Patterns shows what tends to come the morning or the day after a food or a late dinner in the person's last 90 days: a looser first BM, bloating, or a later first BM. A pattern shows only when it holds most of the time and far more often than on other days, and it is always said as seen together, never cause. When meals are logged on fewer than 6 in 10 of the days a person logs, patterns are held back and a 14-day food check is offered instead.",

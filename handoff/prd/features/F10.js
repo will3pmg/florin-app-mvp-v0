@@ -60,7 +60,6 @@ module.exports = {
     "The Rings morning dial for Timing (Will, Nov 8)."
   ],
   open: [
-    ["A style per card, as picked, or Florin charts on every card, which we recommend so like questions look alike?", "Will."],
     ["A past day with a sign for a clinician is still read and counted. Leave it out of every count, as today is?", "Will."]
   ],
   refs: {

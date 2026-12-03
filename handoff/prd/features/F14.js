@@ -4,8 +4,8 @@ module.exports = {
   priority: "P0", plan: "Free; report Member", status: "Decided", depends: "F1, F3, F5, F6",
   why: [
     ["Some signs need a person, not an app. Florin names the sign, sends the person to primary care first, and never reads it.", "The brief, Oct 12."],
-    ["A reading next to a sign would look like an interpretation, so a day with one is read against nothing, everywhere.", "Oct 28."],
-    ["People write a sign in their own words. One net hears a note, a symptom and a question the same way, so nothing slips past in one place.", "Oct 28."]
+    ["A reading next to a sign would look like an interpretation, so a day with one is read against nothing, everywhere.", "Decided with the alarm net, Oct 28."],
+    ["People write a sign in their own words. One net hears a note, a symptom and a question the same way, so nothing slips past in one place.", "The alarm net, Oct 28."]
   ],
   what: "Blood, mucus or a black or tar-like stool picked on a BM, or a sign written in a note, opens When to see a clinician: the sign named, primary care first, and a report to bring. For the rest of that day, Today leads with a Teal note for it and today is read against nothing anywhere in the app; an Ask question that names a sign gets the same answer in the chat. Florin never interprets the sign, never shows it in red, and never sends it to the model.",
   how: [
