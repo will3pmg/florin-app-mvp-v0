@@ -44,14 +44,8 @@ out.push(
   para(`${a("Prototype", PROTO)} &nbsp;·&nbsp; ${a("Figma", FIGMA)} &nbsp;·&nbsp; ${a("Full PRDs for Adam (Word)", FULL)}`, `color:${C.ink3};font-size:9.5pt`)
 );
 
-/* build order */
-out.push(h2("Build order"));
-[["P0", "ships first"], ["P1", "next"], ["P2", "after"]].forEach(([pr, when]) => {
-  const list = rows.filter((r) => r.pr === pr).map((r) => `${r.id} ${r.name}`).join(", ");
-  if (list) out.push(para(`<span style="${mono};font-size:9pt;color:${pr === "P0" ? C.plum : C.ink2};font-weight:700">${pr}</span>&nbsp;&nbsp;<span style="color:${C.ink3}">${esc(when)}:</span> ${t(list)}`));
-});
-
-/* the questions that are Will's: the ones that hold up the build first, the rest counted */
+/* the questions that are Will's: the ones that hold up the build first, the rest counted. Each h2 is followed by a
+   paragraph, never a list: the Doc import turns the h2's rule into its own line, which a list would take as a bullet */
 const all = rows.flatMap((r) => ((PRD[r.id] && PRD[r.id].open) || []).map(([q, who, first]) => ({ r, q, who: who || "", first: first === "first" })));
 const asks = all.filter((x) => x.first);
 const rest = all.filter((x) => !x.first);
@@ -62,8 +56,16 @@ out.push(`<ol style="${sans};font-size:10.5pt;line-height:1.45;color:${C.forest}
 const byF = {}; rest.forEach((x) => { byF[x.r.id] = (byF[x.r.id] || 0) + 1; });
 out.push(para(`${rest.length} smaller questions are open in the PRDs: ${Object.entries(byF).map(([id, n]) => `${id} (${n})`).join(", ")}.`, `color:${C.ink3};font-size:9.5pt;margin-top:6pt`));
 
+/* build order */
+out.push(h2("Build order"));
+[["P0", "ships first"], ["P1", "next"], ["P2", "after"]].forEach(([pr, when]) => {
+  const list = rows.filter((r) => r.pr === pr).map((r) => `${r.id} ${r.name}`).join(", ");
+  if (list) out.push(para(`<span style="${mono};font-size:9pt;color:${pr === "P0" ? C.plum : C.ink2};font-weight:700">${pr}</span>&nbsp;&nbsp;<span style="color:${C.ink3}">${esc(when)}:</span> ${t(list)}`));
+});
+
 /* where the prototype stops short of the PRDs */
 out.push(h2("Where the prototype stops short"));
+out.push(para("What the PRDs ask for that the prototype doesn't show yet.", `color:${C.ink3};font-size:9.5pt`));
 out.push(`<ul style="${sans};font-size:10.5pt;line-height:1.45;color:${C.forest};margin:0;padding-left:18pt">` + GAPS.map(([id, s]) => `<li style="margin:0 0 4pt 0"><span style="${mono};font-size:8.5pt;color:${C.teal}">${id}</span> ${t(s)}</li>`).join("") + "</ul>");
 
 /* the features, a table per group */
