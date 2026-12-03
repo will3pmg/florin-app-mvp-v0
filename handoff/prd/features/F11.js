@@ -10,7 +10,7 @@ module.exports = {
   what: "Behind each Insights card is a page that goes deeper, at the range picked on Insights. It opens on a state word and one sentence, then the parts that make the reading, a day by day chart to scrub, and how this stretch compares with the one before. It follows the phone's theme.",
   how: [
     ["Pages", "FloraScore, Your days, Timing, Frequency, Form, Symptoms and Weekly check-in, one per card, opened from the card's link (\"Timing in detail\") or its head. Back returns to the card; Next steps on in Insights' order. The range tabs, 7D, 30D and 90D, stay in step with Insights."],
-    ["Headline", "The big reading, a state word, one sentence in Lora, then today's row. Timing: \"7:45 AM\", \"In your usual window\", \"21 of 28 mornings came in your usual window; 5 later and 2 earlier.\", then \"Today 7:42 AM, In your usual window\"."],
+    ["Headline", "The big reading, a state word, one sentence in Lora, then today's row. Timing: \"7:45 AM\", \"In your usual window\" and \"21 of 28 mornings came in your usual window; 5 later and 2 earlier.\""],
     ["State words", [
       ["Timing", "\"In your usual window\", \"Earlier than your window\" or \"Later than your window\", from the typical first BM."],
       ["Frequency", "\"Within your usual count\", \"Above your usual count\" or \"Below your usual count\", from the average."],
@@ -40,7 +40,6 @@ module.exports = {
   ],
   done: [
     "Each card's link or head opens its page at the range picked on Insights; a range changed on a page is the range on Insights too.",
-    "The headline's counts match the card's for the same range.",
     "The state word is Plum (Ray on dark) within the usual, Gold outside and Ink 2 for could be either; FloraScore's and Symptoms' are never Gold.",
     "A tap, a drag or the arrow keys on the chart pick a day (a week at 90 days); Home and End go to the ends; the day's reading shows under the chart and a screen reader hears it.",
     "A day with nothing logged is drawn as nothing, and picked it says \"Nothing logged\".",
