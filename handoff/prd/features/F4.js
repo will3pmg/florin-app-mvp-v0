@@ -9,8 +9,7 @@ module.exports = {
   ],
   what: "The meal row in plus opens one box for the day with a big microphone: say or type what you ate, and Florin picks out the foods it counts. With membership, Add a photo lists the foods in a photo as chips to check before saving. Meals never move FloraScore; Insights looks at them for possible patterns once they're logged on most days (F12).",
   how: [
-    ["Entry point", "Plus: \"What you ate\", \"Say it or type it\". The sheet, \"What you ate\": \"The whole day in one go is enough. Florin picks out the foods.\""],
-    ["Voice", "A big microphone: \"Tap and say what you ate\", \"Listening\" while on (a tap stops it), then \"Got it. Change anything below.\" The words land in the box as they're said, after anything already there, and its label turns from \"Or type it\" to \"What you said\"."],
+    ["Voice", "Plus: \"What you ate\", \"Say it or type it\". The sheet: \"The whole day in one go is enough. Florin picks out the foods.\" A big microphone: \"Tap and say what you ate\", \"Listening\" while on (a tap stops it), then \"Got it. Change anything below.\" The words land in the box after anything there, and its label turns from \"Or type it\" to \"What you said\"."],
     ["The box", "Placeholder \"For example: oatmeal and coffee, a chicken salad, pizza for dinner\". Under it, Counted: each food Florin recognizes, with its count, \"Pizza · 26 in 90 days\". Florin knows a list of foods and their other names (porridge counts as oatmeal, a latte as coffee)."],
     ["What the count says", [
       ["No food yet", "\"Florin counts each food it recognizes. Once one comes up 5 times in 90 days, Insights can look for a possible pattern in what tends to follow it.\""],
@@ -20,9 +19,9 @@ module.exports = {
       ["Meals on few days", "\"Florin counts these foods. Patterns need meals on most days, ordinary days too.\""]
     ]],
     ["Save", "When: the day (a week back) and the time, now by default (8:30 PM on an earlier day). Save is off until there's text: \"Say it or type it, then save\". \"Save what you ate\", then \"Saved what you ate today. 1 food counted.\" (or \"No foods counted from it.\"), with Undo."],
-    ["A photo, members", "Above the box: \"Add a photo\", \"Florin picks out the foods for you to check\", opening the phone's camera or library. \"A photo of your meal\" shows it with \"Reading your photo\" and Stop, then \"Read from your photo. Check each one.\" and \"Florin sends the photo once to read it and doesn't keep it. Only the foods you confirm are saved.\""],
+    ["A photo, members", "Above the box: \"Add a photo\", \"Florin picks out the foods for you to check\", opening the camera or library. \"A photo of your meal\" reads it (\"Reading your photo\", with Stop), then says \"Read from your photo. Check each one.\" and \"Florin sends the photo once to read it and doesn't keep it. Only the foods you confirm are saved.\""],
     ["Checking the foods", "\"Is this what you had?\": a chip per food, all kept, \"Tap one to take it out. Add anything Florin missed.\", and \"Something else\". \"Which meal\": Breakfast, Lunch, Dinner, Snack or drink, from the time until picked (\"From the time. Pick another if it was.\"). Then the time. Save names the meal: \"Save dinner\", then \"Dinner saved. 7:40 PM.\""],
-    ["Reading the photo", "One call to the model, asking for plain food names only: no amounts, brands or health words, and nothing about good or bad. Anything it can't name is counted (\"Florin couldn't tell what one thing was. Add it if you know.\"), never guessed. The app checks each name again: a judgement word is taken out (\"healthy salmon\" is salmon), and a name with a number, an amount or a sign word is left out and counted."]
+    ["Reading the photo", "One call to the model for plain food names: no amounts, brands, health words, or good and bad. What it can't name is counted, never guessed: \"Florin couldn't tell what one thing was. Add it if you know.\" The app checks each name again, taking out judgement words (\"healthy salmon\" is salmon) and leaving out a name with a number or an amount."]
   ],
   howNote: "Example values are the demo's (Sarah, 12 weeks, 7:40 PM). The demo plays a sample for the microphone and with Use a sample photo; the app uses the real ones.",
   states: [
