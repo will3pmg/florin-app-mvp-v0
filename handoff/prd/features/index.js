@@ -1,5 +1,5 @@
 /* The nineteen features in six groups: [group, [[id, name, what, why, plan, priority], ...]]. Read by build-prd.js
-   (the list and each PRD) and build-brief.js (the short version). */
+   (the list and each PRD) and build-gdoc.js (the Google Doc). */
 module.exports = [
   ["Logging", [
     ["F1", "Log a BM", "Seven tiles in our own words, then a short form for the details. After five BMs, a tile saves in one tap.", "Logging is the habit everything else reads. The old slider wasn't intuitive (Will, Oct 12). Decisions 1 and 2.", "Free", "P0"],

@@ -4,7 +4,8 @@
 
    Version 1.0: how to read it, the rules every feature keeps, the list of features with the why of each (each name
    links to its PRD), the shape of a PRD, then one PRD per feature, drawn from features/F1.js to F19.js (F5, Today, is
-   the model; features/README.md says the shape). The short version for Will is build-brief.js, from the same files.
+   the model; features/README.md says the shape). The Google Doc (build-gdoc.js) draws the same files,
+   and meta.js holds what the two share: the version, the links, the rules and the shape.
    Type is DM Sans (body), DM Sans Light (titles), Lora (ledes and the why) and Space Mono (labels), embedded by
    embed-fonts.py; colours are the six brand tokens and the app's own ink and line values. */
 const fs = require("fs");
@@ -16,7 +17,7 @@ const {
 } = require("docx");
 
 const FEATURES = require("./features/index.js");
-const VERSION = "1.0", DATE = "December 3, 2026";
+const { VERSION, DATE, PROTO, FIGMA, REPO, RULES, SHAPE } = require("./meta.js");
 
 /* ---------- tokens ---------- */
 const C = {
@@ -114,9 +115,6 @@ function meta(items) {
 }
 
 /* ---------- links ---------- */
-const PROTO = "https://claude.ai/artifact/8Y7riZMHdzy5BqV4HXzeFB";
-const FIGMA = "https://www.figma.com/design/6lE1EmYO0KMkP7YYyxKEfz";
-const REPO = "https://github.com/will3pmg/florin-app-mvp-v0";
 const figmaAt = (node) => (node ? `${FIGMA}?node-id=${node}` : FIGMA);
 
 /* ---------- the PRDs, one file each ---------- */
@@ -157,14 +155,7 @@ children.push(
   ]),
   spacer(200),
   h2("", "Rules every feature keeps"),
-  bullet([run("Read against the person's own usual", { bold: true }), run(", never anyone else's. Never \"healthy\", \"normal\", \"improving\" or \"worsening\".")]),
-  bullet([run("No diagnosis, prediction, treatment or cure.", { bold: true }), run(" Signs that need a clinician (blood, black or tar-like stools, fever, vomiting that won't stop, weight loss, waking at night to go) go to primary care with a Teal note, never interpreted.")]),
-  bullet([run("Colour carries meaning.", { bold: true }), run(" Plum is the person's usual (Ray on dark), Gold is a shift, Teal is context. No red, no green.")]),
-  bullet([run("A day with nothing logged is never a zero.", { bold: true }), run(" It is drawn as nothing: the date alone.")]),
-  bullet([run("Every number is computed", { bold: true }), run(" from the person's logs, never typed into copy.")]),
-  bullet([run("Our own words", { bold: true }), run(" for consistency and the check-in. Licensed clinical scales are not named, quoted or adapted.")]),
-  bullet([run("Copy:", { bold: true }), run(" no em dashes, no exclamation points, no humour. Florin Health, then Florin; Ask Florin; FloraScore as one word.")]),
-  bullet([run("Spacing, radius and colour", { bold: true }), run(" come from the DESIGN.md scales and the six brand tokens.")])
+  ...RULES.map(([lead, rest]) => bullet([run(lead, { bold: true }), run(rest)]))
 );
 
 /* the features */
@@ -188,17 +179,6 @@ FEATURES.forEach(([group, rows], gi) => {
 });
 
 /* the shape of a PRD */
-const SHAPE = [
-  ["Why", "The problem, who it's for, and the decision behind it, with who made it and when. Three bullets at most."],
-  ["What it is", "Two or three sentences a new teammate could repeat."],
-  ["How it works", "One row per part of the screen: what it shows, what it does, the exact copy."],
-  ["States", "What changes: new person, learning, no data, a sign for a clinician, Free, Dark."],
-  ["Rules", "What must never break here, beyond the rules every feature keeps."],
-  ["Done when", "Numbered acceptance criteria QA can test without asking."],
-  ["Not in this version", "What we decided to leave out, so nobody builds it by accident."],
-  ["Open questions", "At most two, each with who decides. \"Decide first\" marks the ten that hold up the build."],
-  ["References", "The prototype screen, the Figma frame and the code to read."]
-];
 children.push(
   h1("The shape of each PRD"),
   lede("Nine short sections, always in this order. Example values in quotes are the demo's; the build computes every one from the person's own logs."),
