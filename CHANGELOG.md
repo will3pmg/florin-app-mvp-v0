@@ -119,3 +119,13 @@ Files: `claude/Florin clinician report.md` (new), `handoff/prd/simple.js` (out o
 - **The advisor offered to review a sample.** Next step: build one from the demo person and send it.
 
 **Decide:** license the Bristol numbers for the report? FloraScore off the page?
+
+### Group 6: Confirmed, parked and questions back
+
+Files: `claude/Florin app refresh brief.md` (a new section at the end)
+
+- **Confirmed:** short check-in items in our own words, not IBS-SSS (adherence is the barrier, not data quality); no
+  age threshold on signs.
+- **Parked:** psychological screeners stay out of the pilot (reporting duty and liability).
+- **Questions back:** the food pattern question asked again with an example, the form groups, the sign thresholds,
+  and a sample report.

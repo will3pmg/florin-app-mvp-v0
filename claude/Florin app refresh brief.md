@@ -720,3 +720,30 @@ line says so.
 - The FloraScore hero as a range bar with the glyph by its label, in place of the ring gauge?
 - The check-in strips ring the latest week answered, last week on the evening this week's is due: or wait for this
   week's answers?
+
+## GI advisor review (Dec 13), proposed Dec 17
+
+Our GI advisor read the core features and research (sent Nov 19) and replied Dec 13. His overall read: keep logging
+simple, with optional detail for the people who want it. The proposals are on the branch `review/gi-advisor-dec13`,
+one commit per group, with before and after on `review/gi-advisor-dec13/index.html` and the detail in CHANGELOG.md:
+lighter logging, consistency in three groups, signs for a clinician, onboarding and Apple Health, and the clinician
+report.
+
+**Confirmed, no change**
+- **Short check-in items in our own words** over IBS-SSS or the FDA 0 to 10 pain item. His reason: adherence is the
+  barrier, not data quality. IBS-SSS stays only for the NSF study arm, licensed and word for word.
+- **No age threshold** on any sign.
+
+**Parked**
+- **Psychological screeners:** out of the pilot. Reporting duty and liability if someone reports red-flag mental
+  health symptoms need a separate discussion.
+
+**Questions back to the advisor**
+1. **Food patterns, asked again more clearly:** when Florin sees a food tend to come before a looser BM or bloating
+   (in the demo, pizza then a looser first BM the next morning, 20 of 22 times), is "tends to follow, within the next
+   day" safe wording? And at what point should the app point someone to a registered dietitian rather than its own
+   14-day food check?
+2. **Form groups:** three (Harder, Middle, Looser) with Watery counted apart, or four?
+3. **Sign thresholds:** nights in 7 for loose BMs at night (we propose 3), the weight drop (we propose 5% over 6
+   months), which signs a person can clear, and whether fever and vomiting stay as prompts.
+4. **A sample report** from the demo person, to mark up.
