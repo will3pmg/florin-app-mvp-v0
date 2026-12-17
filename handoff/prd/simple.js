@@ -23,7 +23,7 @@ const OVERVIEW = {
   inScope: "The 19 features below, on iOS and Android, in Light and Dark, with Free and a membership.",
   outScope: [
     "Sensor or gas data, and any score built from it.",
-    "Connecting Apple Health, Oura or a cycle app (shown as Not connected).",
+    "Connecting Oura or a cycle app (shown as Not connected). Apple Health connects read only for weight, cycle and workouts, as context (proposed Dec 17).",
     "The clinician report itself (offered, but a placeholder until it is designed).",
     "A price, and the stores' purchase, restore and cancel flows."
   ]
@@ -299,14 +299,17 @@ const GROUPS = [
     {
       id: "F15", name: "Onboarding", pr: "P0", plan: "Free",
       bullets: [
-        "Eight short steps, under two minutes, every one skippable.",
-        "Name, what brings you, goals, periods, reminders, and what Florin is and isn't.",
+        "Nine short steps, about two minutes, every one skippable.",
+        "Name, what brings you, your gut history, goals, periods, reminders, and what Florin is and isn't.",
+        "Gut history asks what a clinician has diagnosed, and what tests, for the report; IBS isn't asked on its own.",
         "It ends on Today, day 1 of 14.",
         "Every answer shows, and can be changed, in Profile."
       ],
       para: "People should be logging within two minutes, so set-up asks only what changes the app on day 1 (Will's " +
         "pick, Short, Nov 7). Today's app asks 14 questions before anyone logs, and some of its words break Florin's " +
-        "rules. Answers are the person's own words: Florin never labels or diagnoses from them, and goals say what " +
+        "rules. Our GI advisor (Dec 13) noted that asking about IBS by name can be fraught, so one optional step asks " +
+        "what a clinician has diagnosed and which tests the person has had, for the report. " +
+        "Answers are the person's own words: Florin never labels or diagnoses from them, and goals say what " +
         "Florin does, not an outcome. Step 7 says what Florin is (a wellness app read against your own usual, not a " +
         "medical device) and names the signs that go to primary care first, in a Teal note. Weight isn't asked. " +
         "Research sharing is a switch in Profile, off by default. The Larger text switch is on the first and last " +
@@ -320,7 +323,7 @@ const GROUPS = [
         "The person's usual, set-up answers, reminders, how they log, display, membership and their data.",
         "How they log includes BM details: Basic, Detailed or Choose your own; and the evening symptom check.",
         "Export the logs, or delete them or the account, with a clear sheet first.",
-        "Connected apps show as Not connected in this version."
+        "Apple Health connects read only: weight for the weight-loss sign, cycle and workouts as context."
       ],
       para: "People own their data: they can see what Florin has learned, change any answer, export their logs, or " +
         "delete them and leave cleanly. The top shows the person's usual as Florin knows it (window, count, forms and " +

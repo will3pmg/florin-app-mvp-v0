@@ -15,6 +15,12 @@ connect. The model, Today, Insights, patterns and Ask Florin have no sleep. DESI
 sleep included, as a row under a chart's axis. The decision sheet's integrations line says connecting is free and the
 patterns Florin finds from it are in membership.
 
+**Proposed, Dec 17 (GI advisor review, Dec 13):** Apple Health moves into scope ahead of sleep, read only, for three
+kinds: weight (only to notice weight loss the person didn't mean, a sign for a clinician; never charted or scored),
+cycle (period days as Teal context on Symptoms; the advisor sees symptoms change around periods for some people) and
+workouts (Teal context; regular exercise often goes with fewer gut symptoms, worth seeing in the person's own logs).
+None of them moves FloraScore. Sleep follows this spec when it's picked up. See CHANGELOG.md, group 4.
+
 ## In short
 
 - **Both ways in.** A one-tap word for last night (Restful, Mostly restful, Restless, Hardly slept), with optional bed

@@ -82,3 +82,26 @@ Files: `handoff/prd/features/F14.js`, `F1.js`, `F3.js`, `handoff/prd/simple.js`
 
 **Decide (the advisor's call):** the number of nights, the weight drop and window, which signs can be cleared, and
 whether fever and vomiting stay as prompts.
+
+### Group 4: Onboarding and Apple Health
+
+Files: `handoff/prd/features/F15.js`, `F16.js`, `F10.js`, `handoff/prd/simple.js`, `claude/Florin decisions.md`
+(Onboarding), `claude/Florin sleep and integrations.md`
+
+- **IBS isn't asked by name.** The advisor: asking about IBS can be fraught, since some people see it as a hand-wavy
+  diagnosis. "I have IBS-D" and "I've been told I might have IBS" leave What brings you; "My BMs are often loose or
+  urgent" joins it in plain words (our wording, so the IBS-D crowd still has a door).
+- **A new optional step, Your gut history:** what a clinician has diagnosed (IBS, Celiac disease, Crohn's disease or
+  ulcerative colitis, SIBO, Acid reflux, Diverticular disease, Hemorrhoids, Lactose intolerance, Something else, None,
+  Prefer not to say) and tests they've had (Colonoscopy, Stool test, Breath test, Blood tests, A scan, None, Not
+  sure). It feeds the clinician report. Florin reads the logs no differently for any answer. Short becomes 9 steps.
+- **Apple Health connects, read only, for three things.** Weight, only to notice weight loss someone didn't mean
+  (group 3), never charted or scored. Cycle, as Teal context on Symptoms: some people's symptoms change just before or
+  during a period, and Florin can show whether symptom days fall more on period days, in counts, through the pattern
+  gate. Workouts, as context: the advisor notes regular exercise often goes with fewer gut symptoms, worth seeing in a
+  person's own logs. Periods in set-up offers the cycle connection.
+- **None of it moves FloraScore.** Oura and a cycle app stay Not connected.
+
+**Decide:** Crohn's disease or ulcerative colitis on the list. The rules say never mention IBD, and IBD is out of our
+targeting. The report is more useful with it, and a person who has it shouldn't have to pick Something else. We lean
+to listing it, with no claim or reading attached; counsel's call.

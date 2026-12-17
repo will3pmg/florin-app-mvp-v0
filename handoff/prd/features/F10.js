@@ -17,7 +17,7 @@ module.exports = {
       ["Timing", "Oura's card: the morning as a curved clock, a tick a morning, and \"Mornings in your window 21 of 28\"."],
       ["Frequency", "Bento's stacked chart, a capsule a BM: \"Within your usual 1 to 2 a day on 27 of 29 days.\""],
       ["Form", "Oura's card: \"41 of 43 in your usual forms\". Under it, a three-part strip in the reading colour, \"Harder 0 · Middle 34 · Looser 9\", with Watery named when there is any (\"Looser 6, 1 of them Watery\"). The usual is still read on the seven words (proposed Dec 17)."],
-      ["Symptoms", "Oura's card: \"9 of 29 logged days with symptoms\", the usual in words, each symptom's strength in words."],
+      ["Symptoms", "Oura's card: \"9 of 29 logged days with symptoms\", the usual in words, each symptom's strength in words. With Apple Health's cycle connected, period days are a Teal band under the days, and the detail page compares symptom days on them with other days, in counts, through the pattern gate (proposed Dec 17)."],
       ["Check-in", "Oura's card: \"4 of 4 like your first weeks\"."],
       ["Patterns", "Florin charts, always the last 90 days (F12)."]
     ]],

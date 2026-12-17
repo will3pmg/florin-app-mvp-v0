@@ -374,6 +374,11 @@ food check starts, medicines at the first clinician report.** Each answer then c
 
 **Open question:** Is the BM reminder worth a step on day 1?
 
+**Proposed, Dec 17 (GI advisor review, Dec 13):** Short drops "I have IBS-D" and "I've been told I might have IBS"
+from What brings you, and adds one optional step, Your gut history: what a clinician has diagnosed and which tests the
+person has had, for the clinician report. Periods offers Apple Health's cycle. Nine steps. The list includes Crohn's
+disease or ulcerative colitis pending counsel, since the rules say never mention IBD. See CHANGELOG.md, group 4.
+
 **Try it:** Decisions, Onboarding. Or open either version from Screens, under Onboarding and profile.
 
 ## Ask Florin on Free
