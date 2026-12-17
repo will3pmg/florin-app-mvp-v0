@@ -53,18 +53,19 @@ const GROUPS = [
       bullets: [
         "Plus opens on seven tiles, Pellets to Watery, in our own words.",
         "After five BMs, a tile saves at once, with Add details and Undo.",
-        "A short form for the time, the word, optional details and a note.",
-        "A flag for blood, mucus or a black stool opens the clinician note (F14)."
+        "A short form: the time, the word, the flag row, Add details (folded) and a note.",
+        "A flag for blood, mucus or a black stool opens the clinician note (F14).",
+        "Profile sets the logging style: Basic (the default), Detailed or Choose your own."
       ],
       para: "Logging is the habit everything else reads, so a usual BM takes two taps: plus, then the closest of seven " +
         "tiles. The current app's slider wasn't intuitive (Will, Oct 12). Each tile is a plain word with a one-line " +
         "hint, and each BM stores a step from 1 to 7, so a clinician report can show the number later; no number or " +
         "scale name is ever on screen. Until the person has logged five BMs, a tile opens the form with that word " +
         "picked, so they learn the words first. The form holds the day and time (now by default, up to a week back), " +
-        "the word, optional details (how it went, how long, a flag) and a note. Tapping a log opens it to edit or " +
-        "delete, with Undo.",
-      open: "Which details stay? We'd keep the flag and Sudden urge to go, and drop Burning and Didn't feel finished " +
-        "first if the form feels long."
+        "the word, the flag row (always open), Add details (folded: how it went, how long) and a note. Our GI advisor's " +
+        "read (Dec 13): the risk is people not logging, not thin data, so extra fields stay optional and out of the way. " +
+        "Tapping a log opens it to edit or delete, with Undo.",
+      open: "Does a new person start on Basic, or pick a logging style at set-up?"
     },
     {
       id: "F2", name: "No BM, and earlier days", pr: "P0", plan: "Free",
@@ -87,16 +88,19 @@ const GROUPS = [
       id: "F3", name: "Log symptoms", pr: "P0", plan: "Free",
       bullets: [
         "Its own sheet in plus, apart from the BM log.",
-        "Six symptoms as chips, or the person names their own.",
+        "Seven symptoms as chips, Bloating and Swollen belly apart, or the person names their own.",
         "Optional: how strong at its worst, how long it lasted, and a note.",
+        "An evening check at a time the person picks: None today in one tap, or Log symptoms.",
         "A sign typed in a name or the note opens the clinician note (F14)."
       ],
       para: "Symptom pills on every BM log were too much (Will, Oct 12), so symptoms move to their own sheet. The " +
-        "person picks any of Bloating, Belly pain, Cramping, Gas, Nausea and Low energy, or adds their own, then, if " +
+        "person picks any of Bloating, Swollen belly, Belly pain, Cramping, Gas, Nausea and Low energy, or adds their own, then, if " +
         "they want, one strength for the entry (Mild, Moderate or Strong) and how long it lasted. The time is when it " +
         "started. Symptoms make FloraScore's comfort part and Insights' Symptoms card. A symptom saved without a " +
-        "strength is never called mild. Stool words (loose, urgency, blood) stay on the BM, not here.",
-      open: "Are these the right six symptoms?"
+        "strength is never called mild. Stool words (loose, urgency, blood) stay on the BM, not here. An evening check " +
+        "(GI advisor review, Dec 13) catches what wasn't logged in the moment, and None today makes a day without " +
+        "symptoms a reading instead of a gap.",
+      open: "Are these the right seven symptoms?"
     },
     {
       id: "F4", name: "Log a meal", pr: "P1", plan: "Free; photo Member",
@@ -310,6 +314,7 @@ const GROUPS = [
       bullets: [
         "Opens from the avatar on Today.",
         "The person's usual, set-up answers, reminders, how they log, display, membership and their data.",
+        "How they log includes BM details: Basic, Detailed or Choose your own; and the evening symptom check.",
         "Export the logs, or delete them or the account, with a clear sheet first.",
         "Connected apps show as Not connected in this version."
       ],

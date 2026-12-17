@@ -101,6 +101,11 @@ Earlier.** It keeps the two-tap log and fixes the wrong time without opening the
 **Open question:** Should every BM open the form for the first two weeks, while Florin learns the person's usual? In the
 demo, only the first 5 do.
 
+**Proposed, Dec 17 (GI advisor review, Dec 13):** the form's details fold behind Add details again, with the flag row
+(blood, mucus, black or tar-like) always open, and Profile gets a logging style: Basic (folded, the default), Detailed
+(always open, as built on Oct 14) or Choose your own. The advisor's reason: for a consumer app the risk is people not
+logging, not thin data. See CHANGELOG.md, group 1.
+
 **Try it:** Decisions, BM logging, then tap plus. The time buttons aren't in the demo yet.
 
 ## 3. Home
