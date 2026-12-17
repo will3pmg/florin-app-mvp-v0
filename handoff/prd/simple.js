@@ -24,7 +24,7 @@ const OVERVIEW = {
   outScope: [
     "Sensor or gas data, and any score built from it.",
     "Connecting Oura or a cycle app (shown as Not connected). Apple Health connects read only for weight, cycle and workouts, as context (proposed Dec 17).",
-    "The clinician report itself (offered, but a placeholder until it is designed).",
+    "Building the clinician report's PDF. Its one-page design is proposed in claude/Florin clinician report.md (Dec 17).",
     "A price, and the stores' purchase, restore and cancel flows."
   ]
 };

@@ -105,3 +105,17 @@ Files: `handoff/prd/features/F15.js`, `F16.js`, `F10.js`, `handoff/prd/simple.js
 **Decide:** Crohn's disease or ulcerative colitis on the list. The rules say never mention IBD, and IBD is out of our
 targeting. The report is more useful with it, and a person who has it shouldn't have to pick Something else. We lean
 to listing it, with no claim or reading attached; counsel's call.
+
+### Group 5: The clinician report, first design
+
+Files: `claude/Florin clinician report.md` (new), `handoff/prd/simple.js` (out of scope line)
+
+- **One page, a quick read.** Header and a one-line "a record, not a diagnosis"; Noted for a clinician first, when
+  there is anything; stool form by week in the three groups; BMs a day and first BM time; symptom days and the top
+  three; the check-in; context from Apple Health; gut history and tests at the foot.
+- **Measures clinicians know.** Form in groups; Bristol numbers only if we license them. FloraScore stays off the
+  page, since no clinician knows it.
+- **Nothing suggests a test,** and no sign is read.
+- **The advisor offered to review a sample.** Next step: build one from the demo person and send it.
+
+**Decide:** license the Bristol numbers for the report? FloraScore off the page?
