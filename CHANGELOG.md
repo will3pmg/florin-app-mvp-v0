@@ -129,3 +129,11 @@ Files: `claude/Florin app refresh brief.md` (a new section at the end)
 - **Parked:** psychological screeners stay out of the pilot (reporting duty and liability).
 - **Questions back:** the food pattern question asked again with an example, the form groups, the sign thresholds,
   and a sample report.
+
+### The review page
+
+Files: `review/gi-advisor-dec13/` (index.html, img/, fonts/)
+
+Before and after for every change above. Before screens are the prototype as it stood on Dec 17 (Will's picks, light,
+Sarah, 12 weeks); after screens are mockups in the app's colours. Numbers come from the demo model unless marked as
+sample. Not part of any group: keep it or drop it with the branch.

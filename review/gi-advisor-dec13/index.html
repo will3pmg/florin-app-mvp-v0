@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Florin app: GI advisor review, before and after</title>
+<meta name="claude:search" content="A review page for the Florin app showing each proposed change from a gastroenterology advisor's feedback as a before and after pair of phone screens. Changes are grouped the way they are committed on a review branch, with the PRD and design files each touches and what is left to decide. Includes a one-page clinician report mockup and a comparison of stool form read in seven steps against three groups.">
+<style>
+@font-face{font-family:"DM Sans";font-weight:300 700;src:url("fonts/dm-sans-normal-latin.woff2") format("woff2")}
+@font-face{font-family:"Lora";font-weight:400 500;src:url("fonts/lora-normal-latin.woff2") format("woff2")}
+@font-face{font-family:"Space Mono";font-weight:400;src:url("fonts/space-mono-normal-400-latin.woff2") format("woff2")}
+:root{color-scheme:light dark;--forest:#00352B;--cream:#F9F7F2;--ray:#EEFFA3;--plum:#4F2641;--teal:#396E7C;--gold:#D1BD7E;--shift:#C2A64B;--shift-ink:#695612;
+--bg:light-dark(#F9F7F2,#04241d);--ink:light-dark(#00352B,#F1EEE6);--ink2:light-dark(#36544C,#B9C9C3);--card:light-dark(#FFFFFD,#0b3229);--line:light-dark(#00352B1F,#F9F7F21F);--acc:light-dark(#4F2641,#EEFFA3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:500;letter-spacing:-.02em;margin:0}
+p{margin:0 0 10px}
+a{color:inherit}
+code{font-family:"Space Mono",monospace;font-size:.86em;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+html{scroll-padding-top:72px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--forest);color:var(--cream);padding:40px 0 0}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.top h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;font-weight:400}
+.top .lede{font-size:18px;color:#d6e2dd;margin:18px 0 12px;max-width:60ch}
+.top .meta{font-size:14px;color:#b5c7c1;margin-bottom:36px}
+.top .meta code{color:var(--ray)}
+.groups{display:grid;gap:8px;margin-bottom:36px}
+.groups a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;text-decoration:none;background:#0c4438;border-radius:14px;padding:12px 16px;min-height:44px}
+.groups a:hover,.groups a:focus-visible{background:#11503f;outline:2px solid var(--ray);outline-offset:1px}
+.groups b{font-weight:500}
+.groups .n{width:30px;height:30px;border-radius:50%;background:var(--ray);color:var(--forest);display:grid;place-items:center;font-weight:600;font-size:14px}
+.groups .h{font-family:"Space Mono",monospace;font-size:12px;color:#9fb6ae}
+.groups small{display:block;color:#b5c7c1;font-size:13px}
+@media(max-width:860px){.top .wrap{grid-template-columns:minmax(0,1fr);gap:0}}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:4px;white-space:nowrap}
+.nav a{flex:none;padding:12px 10px;text-decoration:none;font-size:14px;color:var(--ink2)}
+.nav a:hover{color:var(--ink)}
+@media(max-width:900px){.nav{position:static}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div>
+      <h1>What our GI advisor's review changes in the Florin app</h1>
+      <p class="lede">Every point from the advisor's Dec 13 reply, drawn as before and after. Each group is one commit on a review branch, so the team can take a group or leave it.</p>
+      <p class="meta">Branch <code>review/gi-advisor-dec13</code> on <code>will3pmg/florin-app-mvp-v0</code> · Proposed Dec 17, 2026 · Nothing merged · Before screens are the prototype as it stands; after screens are mockups</p>
+    </div>
+    <nav class="groups" aria-label="Commit groups">
+      <a href="#g1"><span class="n">1</span><span><b>Lighter logging</b><small>Details folded, logging style, seven symptoms, evening check</small></span><span class="h">5811264</span></a>
+      <a href="#g2"><span class="n">2</span><span><b>Consistency in groups</b><small>Three groups for summaries and the report; usual stays on seven</small></span><span class="h">3a2f0f2</span></a>
+      <a href="#g3"><span class="n">3</span><span><b>Signs for a clinician</b><small>Which prompt, which go in the report, clearing a sign</small></span><span class="h">3def50b</span></a>
+      <a href="#g4"><span class="n">4</span><span><b>Onboarding and Apple Health</b><small>Gut history instead of IBS chips; weight, cycle, workouts</small></span><span class="h">eb96c44</span></a>
+      <a href="#g5"><span class="n">5</span><span><b>The clinician report</b><small>A one-page first design</small></span><span class="h">a8d49ba</span></a>
+      <a href="#g6"><span class="n">6</span><span><b>Confirmed, parked, questions back</b><small>Doc only</small></span><span class="h">cd16344</span></a>
+    </nav>
+  </div>
+</header>
+<nav class="nav" aria-label="Sections"><div class="wrap scroll"><a href="#bins">3 or 4 groups?</a><a href="#g1">1 Logging</a><a href="#g2">2 Groups</a><a href="#g3">3 Signs</a><a href="#g4">4 Onboarding</a><a href="#g5">5 Report</a><a href="#g6">6 Parked</a><a href="#decide">To decide</a></div></nav>
+
+<style>
+section{padding:48px 0;border-bottom:1px solid var(--line)}
+.sh{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.sh h2{font-size:clamp(26px,3vw,34px);line-height:1.1}
+.sh .h{font-family:"Space Mono",monospace;font-size:13px;color:var(--ink2)}
+.files{font-size:14px;color:var(--ink2);margin-bottom:24px}
+.chg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;padding:28px 0;border-top:1px solid var(--line)}
+.chg:first-of-type{border-top:0}
+.chg h3{font-size:22px;line-height:1.2;margin-bottom:12px}
+.chg .said{font-family:"Lora",serif;font-size:16px;border-left:3px solid var(--teal);padding:2px 0 2px 14px;margin:0 0 14px;color:var(--ink2)}
+.chg ul{margin:0 0 12px;padding-left:20px}
+.chg li{margin-bottom:6px}
+.dec{background:light-dark(#4F26411A,#EEFFA31A);border-radius:12px;padding:10px 14px;font-size:15px}
+.dec b{color:var(--acc)}
+.pair{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}
+figure{margin:0;width:300px}
+figcaption{font-size:13px;color:var(--ink2);margin-top:8px}
+figcaption b{color:var(--ink);font-weight:600}
+.shot{width:300px;height:auto;display:block;border-radius:40px}
+.none{width:300px;height:626px;border:2px dashed var(--line);border-radius:44px;display:grid;place-items:center;text-align:center;padding:30px;color:var(--ink2);font-size:15px}
+@media(max-width:1060px){.chg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:660px){figure,.shot,.none{width:min(300px,100%)}.none{height:auto;aspect-ratio:300/626}}
+</style>
+
+<style>
+/* the app mockups: light app theme, from DESIGN.md's six colours */
+.ph{width:300px;height:626px;border:9px solid #13211d;border-radius:44px;background:#F9F7F2;color:#00352B;overflow:hidden;position:relative;font-size:12.5px;line-height:1.35;font-family:"DM Sans",sans-serif;color-scheme:light}
+.ph .sb{height:38px;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-weight:600;font-size:12px}
+.ph .isl{width:78px;height:22px;background:#000;border-radius:12px}
+.ph .hd{display:flex;align-items:center;justify-content:center;position:relative;height:40px;font-size:15px;font-weight:500}
+.ph .hd .x{position:absolute;left:14px;width:30px;height:30px;border-radius:50%;background:#F3E6EA;display:grid;place-items:center;font-size:14px}
+.ph .bd{padding:6px 16px 16px;display:flex;flex-direction:column;gap:12px}
+.ph .k{font-family:"Space Mono",monospace;font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:#5C7770}
+.ph .row{display:flex;gap:6px;flex-wrap:wrap}
+.ph .fld{background:#F3E6EA;border-radius:12px;height:34px;display:flex;align-items:center;padding:0 10px;flex:1;font-size:13px}
+.ph .tiles{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.ph .tl{border:1.5px solid #E4E1DA;border-radius:12px;height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:8.6px;background:#FFFFFD}
+.ph .tl i{display:block;width:14px;height:6px;border-radius:4px;background:#00352B}
+.ph .tl.on{background:#00352B;color:#F9F7F2;border-color:#00352B}.ph .tl.on i{background:#EEFFA3}
+.ph .ends{display:flex;justify-content:space-between}
+.ph .chip{border:1.5px solid #E4E1DA;border-radius:999px;padding:5px 10px;font-size:11.5px;background:#FFFFFD;white-space:nowrap}
+.ph .chip.on{background:#00352B;color:#F9F7F2;border-color:#00352B}
+.ph .chip.new{box-shadow:0 0 0 2px #C2A64B}
+.ph .card{background:#FFFFFD;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:9px;box-shadow:0 8px 20px -16px #00352B66}
+.ph .fold{display:flex;justify-content:space-between;align-items:center;background:#FFFFFD;border-radius:14px;padding:11px 12px;box-shadow:0 8px 20px -16px #00352B66;font-size:13px}
+.ph .fold small{color:#5C7770;font-size:11px}
+.ph .note{background:#F3E6EA;border-radius:12px;height:52px;padding:8px 10px;color:#6A837C;font-size:12px}
+.ph .foot{position:absolute;left:0;right:0;bottom:0;padding:10px 16px 18px;background:#F9F7F2;border-top:1px solid #00352B14}
+.ph .btn{height:40px;border-radius:999px;background:#EEFFA3;display:grid;place-items:center;font-weight:500;font-size:13px}
+.ph .btn.off{background:#F3E6EA;color:#6A837C}
+.ph .btn.ln{background:none;border:1.5px solid #E4E1DA}
+.ph .tnote{background:#396E7C1A;border-left:3px solid #396E7C;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;color:#2A5662}
+.ph .tnote b{color:#00352B;font-size:14px}
+.ph .toast{position:absolute;left:14px;right:14px;bottom:24px;background:#00352B;color:#F9F7F2;border-radius:14px;padding:10px 12px;font-size:12px;display:flex;justify-content:space-between;gap:8px}
+.ph .toast u{color:#EEFFA3;text-decoration:none;font-weight:500}
+.ph .dim{position:absolute;inset:0;background:#00352B55}
+.ph .sheet{position:absolute;left:0;right:0;bottom:0;background:#F9F7F2;border-radius:24px 24px 0 0;padding:14px 16px 20px;display:flex;flex-direction:column;gap:10px}
+.ph .sheet h4{margin:0;font-size:17px;font-weight:500}
+.ph .grab{width:36px;height:4px;border-radius:2px;background:#00352B26;margin:0 auto}
+.ph .lora{font-family:"Lora",serif;font-size:13px;color:#36544C}
+.ph .sw{width:34px;height:20px;border-radius:10px;background:#E4E1DA;position:relative;flex:none}
+.ph .sw::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#6A837C}
+.ph .sw.on{background:#00352B}.ph .sw.on::after{left:17px;background:#EEFFA3}
+.ph .li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #00352B14}
+.ph .li:first-child{border-top:0}
+.ph .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.ph .seg span{border:1.5px solid #E4E1DA;border-radius:999px;text-align:center;padding:7px 0;font-size:11.5px}
+.ph .seg .on{background:#00352B;color:#F9F7F2;border-color:#00352B}
+.ph .bar{height:8px;border-radius:4px}
+.ph .new-tag{font-size:9px;background:#D1BD7E52;color:#695612;border-radius:6px;padding:1px 5px;font-weight:600}
+.ph .noti{position:absolute;top:44px;left:10px;right:10px;background:#FFFFFDEE;border-radius:16px;padding:10px 12px;box-shadow:0 10px 30px -10px #00352B80;font-size:12px;z-index:2}
+</style>
+
+<style>
+#bins{background:var(--card)}
+#bins .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:start}
+#bins h2{font-size:clamp(28px,3.4vw,40px);line-height:1.08;margin-bottom:14px}
+#bins .ans{font-size:18px}
+.cmp{display:grid;gap:22px}
+.cmp h3{font-size:16px;margin-bottom:10px}
+.bars{display:grid;gap:6px}
+.br{display:grid;grid-template-columns:96px minmax(0,1fr) 28px;gap:10px;align-items:center;font-size:14px}
+.br .t{height:18px;border-radius:4px;background:var(--line)}
+.br .f{height:100%;border-radius:4px;background:var(--ink)}
+.br .f.sh{background:var(--shift)}
+.br .v{text-align:right;font-variant-numeric:tabular-nums}
+.br.us span:first-child{color:var(--acc);font-weight:600}
+.cap{font-size:13px;color:var(--ink2)}
+@media(max-width:860px){#bins .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="bins">
+  <div class="wrap">
+    <div>
+      <h2>Group the seven forms into three on the report. Keep logging and the person's usual on seven.</h2>
+      <p class="ans">The groups: <b>Harder</b> (Pellets, Hard), <b>Middle</b> (Firm, Formed, Soft) and <b>Looser</b> (Loose, Watery). Watery is also counted on its own in the report, which gives the advisor's fourth bin without a fourth label.</p>
+      <p><b>Why not log in groups?</b> A tile is one tap either way, and a step can always be grouped later; a group can never be split back into steps.</p>
+      <p><b>Why not read the usual in groups?</b> It hides real shifts. The demo's Marcus, right, has 7 Firm BMs in 30 days outside his usual of Formed to Loose. In three groups they all land in Middle and the shift disappears. His one Watery BM sits with five Loose ones.</p>
+      <p><b>So the groups show in three places:</b> a strip under the Insights Form card, a row on the Form page, and the clinician report.</p>
+      <p class="dec"><b>Ask the advisor:</b> three groups with Watery counted apart, or four named groups?</p>
+    </div>
+    <div class="cmp">
+      <div>
+        <h3>Marcus, last 30 days, as logged: 39 BMs in seven steps</h3>
+        <div class="bars" id="seven"></div>
+        <p class="cap">Gold: outside his usual (Formed to Loose, in plum). 31 of 39 in his usual.</p>
+      </div>
+      <div>
+        <h3>The same 39 BMs in three groups</h3>
+        <div class="bars" id="three"></div>
+        <p class="cap">The 7 Firm BMs, outside his usual, now read as Middle. Counts from the prototype's demo model.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="g1">
+  <div class="wrap">
+    <div class="sh"><h2>1 · Lighter logging</h2><span class="h">commit 5811264</span></div>
+    <p class="files">PRD: F1 Log a BM, F3 Log symptoms, F16 Profile, simple.js · Design: decisions.md, BM logging</p>
+
+    <div class="chg">
+      <div>
+        <h3>BM details fold behind Add details. The flag row stays open.</h3>
+        <p class="said">Too many fields per entry makes logging less consistent; move extras to an optional section.</p>
+        <ul>
+          <li>Since Oct 14 every detail shows under the tiles. Now one row, <b>Add details</b>, folded, with a count when something is picked.</li>
+          <li>The flag row (blood, mucus, black) never folds. It's the one detail that changes what Florin does next.</li>
+          <li>The one-tap save from plus is unchanged.</li>
+        </ul>
+        <p class="dec"><b>Decide:</b> start everyone on Basic, or ask at set-up?</p>
+      </div>
+      <div class="pair">
+        <figure><img class="shot" src="img/before-bm.webp" alt="Before: Log a BM with every detail open under the tiles" width="300" height="627"><figcaption><b>Before.</b> Details open; the form runs past the screen.</figcaption></figure>
+        <figure>
+          <div class="ph" role="img" aria-label="After: Log a BM with the flag row open and Add details folded">
+            <div class="sb"><span>7:40</span><span class="isl"></span><span>●●●</span></div>
+            <div class="hd"><span class="x">✕</span>Log a BM</div>
+            <div class="bd">
+              <span class="k">When</span>
+              <div class="row"><span class="fld">Today</span><span class="fld">7:40 PM</span></div>
+              <div class="ends"><span class="k">Consistency</span><span style="font-size:11px">ⓘ How to pick</span></div>
+              <div class="tiles"><span class="tl"><i></i>Pellets</span><span class="tl"><i></i>Hard</span><span class="tl"><i></i>Firm</span><span class="tl on"><i></i>Formed</span><span class="tl"><i></i>Soft</span><span class="tl"><i></i>Loose</span><span class="tl"><i></i>Watery</span></div>
+              <span class="k">Noticed any of these?</span>
+              <div class="row"><span class="chip">Blood</span><span class="chip">Mucus</span><span class="chip">Black or tar-like</span></div>
+              <div class="fold"><span>Add details<br><small>How it went, how long · All optional</small></span><span>⌄</span></div>
+              <span class="k">Note</span>
+              <div class="note">Anything else? Optional</div>
+            </div>
+            <div class="foot"><div class="btn">Save BM</div></div>
+          </div>
+          <figcaption><b>After, Basic.</b> Fits one screen; details one tap away.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="chg">
+      <div>
+        <h3>A logging style in Profile: Basic, Detailed or your own</h3>
+        <p class="said">Let users pick Basic or Advanced, or choose which fields appear in settings.</p>
+        <ul>
+          <li><b>Basic</b> (default): details folded.</li>
+          <li><b>Detailed</b>: details open, the Oct 14 build.</li>
+          <li><b>Choose your own</b>: a switch per detail; only those show, open.</li>
+        </ul>
+      </div>
+      <div class="pair">
+        <figure><img class="shot" src="img/before-profile-logging.webp" alt="Before: Profile's Logging a BM row with Quick tiles and Full form only" width="300" height="627"><figcaption><b>Before.</b> Quick tiles or Full form only.</figcaption></figure>
+        <figure>
+          <div class="ph" role="img" aria-label="After: Profile with BM details set to Choose your own and a switch per detail">
+            <div class="sb"><span>7:40</span><span class="isl"></span><span>●●●</span></div>
+            <div class="hd"><span class="x">‹</span>Profile</div>
+            <div class="bd">
+              <div class="card">
+                <span class="k">Logging a BM</span>
+                <div class="seg" style="grid-template-columns:1fr 1fr"><span class="on">Quick tiles</span><span>Full form</span></div>
+                <span class="k">BM details <span class="new-tag">New</span></span>
+                <div class="seg"><span>Basic</span><span>Detailed</span><span class="on">Your own</span></div>
+                <div>
+                  <div class="li"><span>Sudden urge to go</span><span class="sw on"></span></div>
+                  <div class="li"><span>Had to strain</span><span class="sw"></span></div>
+                  <div class="li"><span>Didn't feel finished</span><span class="sw on"></span></div>
+                  <div class="li"><span>Burning</span><span class="sw"></span></div>
+                  <div class="li"><span>How long</span><span class="sw"></span></div>
+                </div>
+                <span style="color:#5C7770;font-size:11.5px">The flag for blood, mucus or a black stool always shows.</span>
+              </div>
+            </div>
+          </div>
+          <figcaption><b>After.</b> Each person keeps what they use.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="chg">
+      <div>
+        <h3>Bloating and Swollen belly, apart</h3>
+        <p class="said">Bloating and visible distention should ideally be separate.</p>
+        <ul>
+          <li>Seven symptoms. An (i) line tells them apart: one is felt, one is seen.</li>
+          <li>Not added: weight loss or low-iron tiredness as symptoms. He wasn't sure they belong; weight loss stays a sign (group 3).</li>
+        </ul>
+        <p class="dec"><b>Decide:</b> are these the right seven?</p>
+      </div>
+      <div class="pair">
+        <figure><img class="shot" src="img/before-sym.webp" alt="Before: Log symptoms with six symptom chips" width="300" height="627"><figcaption><b>Before.</b> Six symptoms.</figcaption></figure>
+        <figure>
+          <div class="ph" role="img" aria-label="After: Log symptoms with Swollen belly next to Bloating">
+            <div class="sb"><span>7:40</span><span class="isl"></span><span>●●●</span></div>
+            <div class="hd"><span class="x">✕</span>Log symptoms</div>
+            <div class="bd">
+              <div class="ends"><span class="k">What you're feeling</span><span style="font-size:11px">Pick any</span></div>
+              <div class="row"><span class="chip on">✓ Bloating</span><span class="chip new">Swollen belly</span><span class="chip">Belly pain</span><span class="chip">Cramping</span><span class="chip">Gas</span><span class="chip">Nausea</span><span class="chip">Low energy</span><span class="chip">+ Something else</span></div>
+              <div class="tnote" style="background:#F1EEE6;border-left-color:#5C7770;color:#36544C">ⓘ Bloating is how it feels: full or tight. Swollen belly is how it looks: bigger than usual.</div>
+              <span class="k">How strong at its worst</span>
+              <div class="seg"><span>Mild</span><span class="on">Moderate</span><span>Strong</span></div>
+              <span class="k">How long it lasted</span>
+              <div class="row"><span class="chip">Under an hour</span><span class="chip on">A few hours</span><span class="chip">Most of the day</span></div>
+            </div>
+            <div class="foot"><div class="btn">Save symptoms</div></div>
+          </div>
+          <figcaption><b>After.</b> Gold ring marks the new chip here only.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="chg">
+      <div>
+        <h3>An evening symptom check</h3>
+        <p class="said">I really like an end-of-day prompt for symptoms, in addition to real-time logging.</p>
+        <ul>
+          <li>Off, or a time the person picks (8:00 PM to start). One notification, one row on Today.</li>
+          <li><b>None today</b> is one tap with Undo, and a log of its own: a day without symptoms becomes a reading, not a gap.</li>
+          <li>No notification on a day that already has a symptom log.</li>
+        </ul>
+      </div>
+      <div class="pair">
+        <figure><div class="none">Not in the app today. A day with no symptom log can mean none felt, or none written down.</div><figcaption><b>Before.</b> Nothing at day's end.</figcaption></figure>
+        <figure>
+          <div class="ph" role="img" aria-label="After: an evening notification and a Today row asking about symptoms">
+            <div class="sb"><span>8:00</span><span class="isl"></span><span>●●●</span></div>
+            <div class="noti"><b>Florin</b> · now<br>Any symptoms today? One tap if not.</div>
+            <div class="bd" style="padding-top:62px">
+              <div style="font-size:20px">Good evening, Sarah</div>
+              <div class="card" style="background:#00352B;color:#F9F7F2"><span class="k" style="color:#B9C9C3">FloraScore</span><span style="font-size:30px;font-weight:300">83</span><span style="color:#B9C9C3">This week's average is 3 above last week's.</span></div>
+              <div class="card">
+                <span style="font-size:14px;font-weight:500">Any symptoms today?</span>
+                <span style="color:#5C7770">Nothing logged yet today.</span>
+                <div class="row" style="flex-wrap:nowrap"><span class="btn" style="flex:1;padding:0 12px">None today</span><span class="btn ln" style="flex:1;padding:0 12px">Log symptoms</span></div>
+              </div>
+              <div class="card"><span class="k">Today</span><div class="li"><span>7:42 AM · BM</span><span>Formed</span></div><div class="li"><span>12:10 PM · Meal</span><span>Chicken salad</span></div></div>
+            </div>
+          </div>
+          <figcaption><b>After.</b> Sample day for the demo person.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="g2">
+  <div class="wrap">
+    <div class="sh"><h2>2 · Consistency in three groups</h2><span class="h">commit 3a2f0f2</span></div>
+    <p class="files">PRD: F1 (rule), F10 Insights, F11 details, simple.js · Design: decisions.md Consistency, data viz.md (new section)</p>
+    <div class="chg">
+      <div>
+        <h3>A group strip under the Form card's bars</h3>
+        <p class="said">Personally I would group it into 3 to 4 bins for clinician reporting. That's how I generally think of it clinically.</p>
+        <ul>
+          <li>Logging stays seven tiles. The usual, and Gold for a BM outside it, stay read on seven steps.</li>
+          <li>Under the bars, one strip in the reading colour: <b>Harder 0 · Middle 34 · Looser 9</b> (Sarah, last 30 days). Not plum, not gold: a group isn't the usual and isn't a shift.</li>
+          <li>Watery is named when any was logged: "Looser 6, 1 of them Watery".</li>
+        </ul>
+      </div>
+      <div class="pair">
+        <figure><img class="shot" src="img/before-form.webp" alt="Before: Form detail with bars for the seven words" width="300" height="627"><figcaption><b>Before.</b> Seven bars, the usual bracketed.</figcaption></figure>
+        <figure>
+          <div class="ph" role="img" aria-label="After: the same bars with a three-group strip under them">
+            <div class="sb"><span>7:40</span><span class="isl"></span><span>●●●</span></div>
+            <div class="hd"><span class="x" style="background:none">‹</span>Form</div>
+            <div class="bd">
+              <div class="card">
+                <span style="font-size:14px;font-weight:500">41 of 43 BMs in your usual forms</span>
+                <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;align-items:end;height:120px;border-bottom:1px solid #00352B26">
+                  <div></div><div></div>
+                  <div style="height:12%;background:#C2A64B;border-radius:3px 3px 0 0"></div>
+                  <div style="height:100%;background:#00352B;border-radius:3px 3px 0 0"></div>
+                  <div style="height:88%;background:#00352B;border-radius:3px 3px 0 0"></div>
+                  <div style="height:53%;background:#00352B;border-radius:3px 3px 0 0"></div><div></div>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-size:8.5px;text-align:center;font-family:'Space Mono',monospace;color:#5C7770"><span>Pellets</span><span>Hard</span><span>Firm</span><span>Formed</span><span>Soft</span><span>Loose</span><span>Watery</span></div>
+                <div style="color:#4F2641;font-size:11px;text-align:right">Your usual, Formed to Loose</div>
+              </div>
+              <div class="card" style="box-shadow:0 0 0 2px #C2A64B">
+                <span class="k">In groups <span class="new-tag">New</span></span>
+                <div style="display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px"><div style="width:79%;background:#00352B"></div><div style="width:21%;background:#36544C99"></div></div>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);font-size:12px"><span>Harder <b>0</b></span><span>Middle <b>34</b></span><span>Looser <b>9</b></span></div>
+                <span style="color:#5C7770;font-size:11px">Harder: Pellets, Hard · Middle: Firm, Formed, Soft · Looser: Loose, Watery</span>
+              </div>
+            </div>
+          </div>
+          <figcaption><b>After.</b> Same bars, plus the strip. Sarah's demo counts.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="g3">
+  <div class="wrap">
+    <div class="sh"><h2>3 · Signs for a clinician</h2><span class="h">commit 3def50b</span></div>
+    <p class="files">PRD: F14 Signs, F1 flag row and Woke me up, F3 safety line, simple.js · When built: CLAUDE.md alarm rule, L.ALARM, behave.js phrases</p>
+    <div class="chg">
+      <div>
+        <h3>Blood splits in two; paper-only and mucus go in the report</h3>
+        <p class="said">Bright red blood in the stool, rather than just on wiping; black tarry stool.</p>
+        <ul>
+          <li>Four flag choices: <b>Red blood in the stool</b> and <b>Black or tar-like</b> open the clinician sheet as today.</li>
+          <li><b>Blood on the paper only</b> and <b>Mucus</b> are noted for the report: no sheet, no Teal note, and today stays read against the usual.</li>
+        </ul>
+      </div>
+      <div class="pair">
+        <figure><img class="shot" src="img/before-bm-details.webp" alt="Before: the flag row with Blood, Mucus and Black or tar-like" width="300" height="627"><figcaption><b>Before.</b> One Blood choice, and every flag opens the sheet.</figcaption></figure>
+        <figure>
+          <div class="ph" role="img" aria-label="After: four flag choices, and a quiet message for blood on the paper only">
+            <div class="sb"><span>7:40</span><span class="isl"></span><span>●●●</span></div>
+            <div class="hd"><span class="x">✕</span>Log a BM</div>
+            <div class="bd">
+              <span class="k">Consistency</span>
+              <div class="tiles"><span class="tl"><i></i>Pellets</span><span class="tl"><i></i>Hard</span><span class="tl on"><i></i>Firm</span><span class="tl"><i></i>Formed</span><span class="tl"><i></i>Soft</span><span class="tl"><i></i>Loose</span><span class="tl"><i></i>Watery</span></div>
+              <span class="k">Noticed any of these?</span>
+              <div class="row"><span class="chip new">Red blood in the stool</span><span class="chip on new">✓ Blood on the paper only</span><span class="chip">Mucus</span><span class="chip">Black or tar-like</span></div>
+              <span style="color:#2A5662;font-size:11.5px">Noted for your clinician report. Florin won't try to read this.</span>
+              <div class="fold"><span>Add details<br><small>How it went, how long · All optional</small></span><span>⌄</span></div>
+            </div>
+            <div class="toast"><span>BM saved. Noted for your clinician report.</span><u>Undo</u></div>
+          </div>
+          <figcaption><b>After.</b> Paper only saves quietly; red blood still prompts.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="chg">
+      <div>
+        <h3>Night and weight signs are counted, at any age</h3>
+        <p class="said">Nocturnal diarrhea that persists more than 1 to 3 nights; unintentional weight loss. Red flags should prompt evaluation regardless of age.</p>
+        <ul>
+          <li>A new detail, <b>Woke me up to go</b>. A Looser BM so marked counts a night; <b>3 of the last 7 nights</b> opens the sheet. One or two go in the report, so a stomach bug doesn't prompt.</li>
+          <li>With Apple Health, a weight drop of <b>5% or more over 6 months</b> asks once whether it was meant. No opens the sheet. Weight is never charted.</li>
+          <li>No age threshold on any sign. Fever and vomiting that won't stop keep prompting until he says otherwise.</li>
+        </ul>
+        <p class="dec"><b>His call:</b> the number of nights, the weight drop and window.</p>
+      </div>
+      <div class="pair">
+        <figure><div class="none">Today a note that says "up most nights to go" prompts at once, and one night does too. Nothing counts nights or reads weight.</div><figcaption><b>Before.</b> Words in a note only.</figcaption></figure>
+        <figure>
+          <div class="ph" role="img" aria-label="After: a clinician sheet for loose BMs waking someone on 3 of 7 nights">
+            <div class="sb"><span>6:10</span><span class="isl"></span><span>●●●</span></div>
+            <div class="dim"></div>
+            <div class="sheet" style="top:150px">
+              <div class="grab"></div>
+              <h4>Saved, with a note</h4>
+              <div class="tnote">
+                <span class="k" style="color:#2A5662">When to see a clinician</span>
+                <b>Loose BMs waking you at night</b>
+                <span>3 of the last 7 nights. When this keeps happening, it's worth a clinician's look soon. Florin won't try to read it.</span>
+                <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:4px;text-align:center;font-size:9.5px">
+                  <span>Wed<br>○</span><span>Thu<br>●</span><span>Fri<br>○</span><span>Sat<br>●</span><span>Sun<br>○</span><span>Mon<br>○</span><span>Tue<br>●</span>
+                </div>
+              </div>
+              <p class="lora">Primary care is the right first stop: your GP or a nurse practitioner. Your logs can go with you as a report.</p>
+              <div class="btn">Make a report for your clinician</div>
+              <div class="btn ln">Done</div>
+            </div>
+          </div>
+          <figcaption><b>After.</b> Sample nights; Teal, never red.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="chg">
+      <div>
+        <h3>Clear a sign once a clinician has looked at it</h3>
+        <p class="said">There should be a way to clear the flag once evaluation has happened, even if the symptom recurs. Someone with hemorrhoids may bleed now and then.</p>
+        <ul>
+          <li><b>A clinician has looked at this</b> on the sheet, the Teal note and in Profile. What they found is optional.</li>
+          <li>That sign then saves with a quiet line and shows in the report as seen. Any other sign still prompts. Profile lists cleared signs with <b>Start prompting again</b>.</li>
+          <li>Proposed: blood signs can be cleared; black or tar-like and weight loss can't, until he says.</li>
+          <li>Nothing suggests a screening test. He was clear that a stool screening test is for people with no symptoms at average risk, never a response to a flag.</li>
+        </ul>
+        <p class="dec"><b>His call:</b> which signs a person can clear.</p>
+      </div>
+      <div class="pair">
+        <figure><img class="shot" src="img/before-flag.webp" alt="Before: the Saved, with a note sheet for blood" width="300" height="627"><figcaption><b>Before.</b> Prompts every time.</figcaption></figure>
+        <figure>
+          <div class="ph" role="img" aria-label="After: a sheet to record that a clinician has looked at the sign">
+            <div class="sb"><span>7:40</span><span class="isl"></span><span>●●●</span></div>
+            <div class="dim"></div>
+            <div class="sheet" style="top:96px">
+              <div class="grab"></div>
+              <h4>A clinician has looked at this</h4>
+              <p class="lora" style="margin:0">Florin will stop prompting for blood in your stool. It still goes in your report, marked as seen. Any other sign still prompts.</p>
+              <span class="k">What did they find? Optional</span>
+              <div class="row"><span class="chip on">✓ Hemorrhoids</span><span class="chip">A small tear</span><span class="chip">Something else</span><span class="chip">Prefer not to say</span></div>
+              <span class="k">When</span>
+              <div class="row"><span class="fld">November 2026</span></div>
+              <span style="color:#5C7770;font-size:11.5px">Change this anytime in Profile, Signs.</span>
+              <div class="btn">Save</div>
+              <div class="btn ln">Cancel</div>
+            </div>
+          </div>
+          <figcaption><b>After.</b> Opened from the sheet's new button.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="g4">
+  <div class="wrap">
+    <div class="sh"><h2>4 · Onboarding and Apple Health</h2><span class="h">commit eb96c44</span></div>
+    <p class="files">PRD: F15 Onboarding, F16 Profile, F10 Symptoms card, simple.js · Design: decisions.md Onboarding, sleep and integrations.md</p>
+    <div class="chg">
+      <div>
+        <h3>Ask about gut history, not IBS by name</h3>
+        <p class="said">Rather than asking about IBS, which can be fraught, ask generally whether they've been diagnosed with any GI disorders, with a list of disorders and tests performed.</p>
+        <ul>
+          <li>The two IBS chips leave What brings you. "My BMs are often loose or urgent" joins, our wording, so the IBS-D crowd still has a door.</li>
+          <li>A new optional step 4: diagnoses and tests, for the clinician report. Florin reads the logs no differently for any answer. Nine steps.</li>
+        </ul>
+        <p class="dec"><b>Counsel's call:</b> list Crohn's disease or ulcerative colitis? The rules say never mention IBD. We lean to listing it, with no claim attached.</p>
+      </div>
+      <div class="pair">
+        <figure><img class="shot" src="img/before-onb.webp" alt="Before: What brings you, with I have IBS-D first" width="300" height="627"><figcaption><b>Before.</b> IBS-D is the first answer offered.</figcaption></figure>
+        <figure>
+          <div class="ph" role="img" aria-label="After: a new step asking what a clinician has diagnosed and which tests">
+            <div class="sb"><span>7:40</span><span class="isl"></span><span>●●●</span></div>
+            <div class="hd" style="flex-direction:column;height:46px">Getting started<span class="k">Step 4 of 9</span></div>
+            <div class="bd">
+              <div style="display:grid;grid-template-columns:repeat(9,1fr);gap:3px"><i class="bar" style="background:#00352B"></i><i class="bar" style="background:#00352B"></i><i class="bar" style="background:#00352B"></i><i class="bar" style="background:#00352B99"></i><i class="bar" style="background:#F3E6EA"></i><i class="bar" style="background:#F3E6EA"></i><i class="bar" style="background:#F3E6EA"></i><i class="bar" style="background:#F3E6EA"></i><i class="bar" style="background:#F3E6EA"></i></div>
+              <div style="font-size:19px;line-height:1.15">Has a clinician diagnosed you with any of these?</div>
+              <div class="row"><span class="chip on">✓ IBS</span><span class="chip">Celiac disease</span><span class="chip">Crohn's or ulcerative colitis</span><span class="chip">SIBO</span><span class="chip">Acid reflux</span><span class="chip">Diverticular disease</span><span class="chip on">✓ Hemorrhoids</span><span class="chip">Lactose intolerance</span><span class="chip">Something else</span><span class="chip">None</span></div>
+              <span class="k">Tests you've had</span>
+              <div class="row"><span class="chip on">✓ Colonoscopy</span><span class="chip">Stool test</span><span class="chip">Breath test</span><span class="chip">Blood tests</span><span class="chip">A scan</span><span class="chip">Not sure</span></div>
+              <span style="color:#5C7770;font-size:11.5px">This goes in your clinician report, so you don't have to remember it. Florin doesn't read your logs any differently.</span>
+            </div>
+            <div class="foot"><div class="btn">Continue</div></div>
+          </div>
+          <figcaption><b>After.</b> Skippable, like every step.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="chg">
+      <div>
+        <h3>Apple Health connects, read only, for three things</h3>
+        <p class="said">Weight and menstruation are interesting: some patients' symptoms change just before or during a period. Regular exercise is often correlated with improved GI symptoms.</p>
+        <ul>
+          <li><b>Weight</b>: only for the weight-loss sign. Never charted, never scored.</li>
+          <li><b>Cycle</b>: period days as a Teal band on Symptoms. The detail page compares symptom days on them with other days, in counts, through the pattern gate. Set-up's Periods step offers it.</li>
+          <li><b>Workouts</b>: Teal context. Nothing moves FloraScore.</li>
+        </ul>
+      </div>
+      <div class="pair">
+        <figure><img class="shot" src="img/before-profile-apps.webp" alt="Before: Connected apps, all Not connected" width="300" height="627"><figcaption><b>Before.</b> Nothing connects.</figcaption></figure>
+        <figure>
+          <div class="ph" role="img" aria-label="After: Apple Health sheet with three switches, and a symptoms card with period days">
+            <div class="sb"><span>7:40</span><span class="isl"></span><span>●●●</span></div>
+            <div class="hd"><span class="x">‹</span>Apple Health</div>
+            <div class="bd">
+              <div class="card">
+                <div class="li"><span>Weight<br><small style="color:#5C7770">Only to notice weight loss you didn't mean</small></span><span class="sw on"></span></div>
+                <div class="li"><span>Cycle<br><small style="color:#5C7770">Period days next to your symptoms</small></span><span class="sw on"></span></div>
+                <div class="li"><span>Workouts<br><small style="color:#5C7770">Shown as context, never scored</small></span><span class="sw"></span></div>
+                <span style="color:#5C7770;font-size:11.5px">Florin reads these. It never writes to Apple Health.</span>
+              </div>
+              <div class="card">
+                <span style="font-size:14px;font-weight:500">Symptoms</span>
+                <div style="display:grid;grid-template-columns:repeat(14,1fr);gap:3px;align-items:end;height:46px">
+                  <i></i><i style="height:60%;background:#00352B;border-radius:2px"></i><i></i><i></i><i style="height:40%;background:#00352B;border-radius:2px"></i><i></i><i></i><i></i><i style="height:60%;background:#00352B;border-radius:2px"></i><i style="height:80%;background:#00352B;border-radius:2px"></i><i></i><i style="height:40%;background:#00352B;border-radius:2px"></i><i></i><i></i>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(14,1fr);gap:3px"><i style="grid-column:8/13;height:6px;border-radius:3px;background:#396E7C66"></i></div>
+                <span style="color:#2A5662;font-size:11.5px">Teal: period days, from Apple Health</span>
+              </div>
+            </div>
+          </div>
+          <figcaption><b>After.</b> Sample days; Oura and a cycle app stay Not connected.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.rep{width:min(560px,100%);aspect-ratio:8.5/11;background:#fff;color:#111;border-radius:6px;box-shadow:0 20px 50px -30px #0008;padding:28px 30px;font-size:10.5px;line-height:1.35;display:flex;flex-direction:column;gap:12px;color-scheme:light}
+.rep h4{margin:0;font-size:15px;font-weight:600}
+.rep .r{display:flex;justify-content:space-between;gap:10px;color:#444}
+.rep .bx{border:1px solid #ddd;border-radius:6px;padding:8px 10px}
+.rep .bx.t{border-color:#396E7C;background:#396E7C12}
+.rep .lb{font-weight:600;margin-bottom:5px;color:#111}
+.rep .wk{display:grid;grid-template-columns:64px minmax(0,1fr) 30px;gap:8px;align-items:center;margin-bottom:3px}
+.rep .st{display:flex;height:11px;border-radius:2px;overflow:hidden}
+.rep .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rep .muted{color:#666}
+</style>
+<section id="g5">
+  <div class="wrap">
+    <div class="sh"><h2>5 · The clinician report, a first design</h2><span class="h">commit a8d49ba</span></div>
+    <p class="files">New: claude/Florin clinician report.md · simple.js (out of scope line)</p>
+    <div class="chg">
+      <div>
+        <h3>One page a clinician can read at a glance</h3>
+        <p class="said">Simplified, quick-review reports rather than a glut of data. Clear graphs. It should fit on a single page. Use measures clinicians already know.</p>
+        <ul>
+          <li>Signs first, with dates and what happened. Then form in the three groups by week, BMs a day, symptoms, the check-in, context, and gut history at the foot.</li>
+          <li><b>FloraScore stays off.</b> No clinician knows it. So do food patterns, until the dietitian question is settled.</li>
+          <li>Bristol numbers only with a Rome Foundation licence; until then, our group words.</li>
+          <li>Nothing suggests a test, and no sign is read.</li>
+        </ul>
+        <p class="dec"><b>Next:</b> he offered to review a sample. Send him this one, built from real demo logs.</p>
+      </div>
+      <figure style="width:auto">
+        <div class="rep" role="img" aria-label="A one-page clinician report built from the demo person's logs">
+          <div><h4>Florin log report · Sarah</h4><div class="r"><span>Sep 14 to Oct 11, 2026 · 28 days · Logged on 27 of 28 days</span><span>Made Oct 11</span></div><div class="muted">Logged by the person in the Florin app. A record, not a diagnosis. Florin doesn't interpret signs.</div></div>
+          <div class="bx t"><div class="lb">Noted for a clinician</div>Blood on the paper only: Oct 2 · Seen by a clinician (Aug 2026), cause given: hemorrhoids</div>
+          <div class="bx"><div class="lb">Stool form by week · 41 BMs</div>
+            <div class="wk"><span>Sep 14</span><div class="st"><i style="width:78%;background:#00352B"></i><i style="width:22%;background:#7d9a92"></i></div><span>9</span></div>
+            <div class="wk"><span>Sep 21</span><div class="st"><i style="width:69%;background:#00352B"></i><i style="width:31%;background:#7d9a92"></i></div><span>13</span></div>
+            <div class="wk"><span>Sep 28</span><div class="st"><i style="width:82%;background:#00352B"></i><i style="width:18%;background:#7d9a92"></i></div><span>11</span></div>
+            <div class="wk"><span>Oct 5</span><div class="st"><i style="width:88%;background:#00352B"></i><i style="width:12%;background:#7d9a92"></i></div><span>8</span></div>
+            <div class="muted">■ Harder (Pellets, Hard) 0 · <b style="color:#00352B">■</b> Middle (Firm, Formed, Soft) 32 · <b style="color:#7d9a92">■</b> Looser (Loose, Watery) 9, Watery 0</div>
+          </div>
+          <div class="two">
+            <div class="bx"><div class="lb">BMs a day</div>Usually 1 to 2. 0 to 5 in this stretch; 1 day with none.<br>First BM usually 7:15 to 8:45 AM.</div>
+            <div class="bx"><div class="lb">Symptoms</div>On 9 of 28 days. Bloating 7 days, Low energy 4, Cramping 2.</div>
+          </div>
+          <div class="two">
+            <div class="bx"><div class="lb">Weekly check-in</div>All 4 answers about the same as her first three weeks.</div>
+            <div class="bx"><div class="lb">Context</div>Period days: shown when Apple Health's cycle is on. Workouts: not connected.</div>
+          </div>
+          <div class="bx"><div class="lb">Gut history and tests (her own answers)</div>IBS, Hemorrhoids · Colonoscopy · Medicines: asked when the first report is made</div>
+          <div class="muted" style="margin-top:auto">Full logs: CSV export, sent separately · Florin Health</div>
+        </div>
+        <figcaption><b>After.</b> Form, BMs and symptoms from Sarah's demo logs; the sign, history and check-in line are sample entries. Before: a placeholder button.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cols div{background:var(--card);border-radius:16px;padding:18px}
+.cols h3{font-size:18px;margin-bottom:8px}
+.cols ul{margin:0;padding-left:18px}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="g6">
+  <div class="wrap">
+    <div class="sh"><h2>6 · Confirmed, parked, questions back</h2><span class="h">commit cd16344</span></div>
+    <p class="files">Doc only: a new section at the end of claude/Florin app refresh brief.md</p>
+    <div class="cols">
+      <div><h3>Confirmed, no change</h3><ul><li>Short check-in items in our own words, not IBS-SSS: adherence is the barrier, not data quality. IBS-SSS only in the NSF study arm, licensed.</li><li>No age threshold on any sign.</li></ul></div>
+      <div><h3>Parked</h3><ul><li>Psychological screeners stay out of the pilot: reporting duty and liability if someone reports red-flag mental health symptoms.</li></ul></div>
+      <div><h3>Food patterns, asked again</h3><p>When Florin sees a food tend to come before a looser BM or bloating (in the demo, pizza then a looser first BM the next morning, 20 of 22 times), is "tends to follow, within the next day" safe wording? And when should the app point someone to a registered dietitian instead of its own 14-day food check?</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#decide{background:var(--forest);color:var(--cream);border:0}
+#decide h2{font-size:clamp(26px,3vw,34px);margin-bottom:18px}
+#decide ol{padding-left:22px;max-width:80ch;margin:0}
+#decide li{margin-bottom:10px}
+#decide b{color:var(--ray);font-weight:500}
+#decide .m{color:#b5c7c1;font-size:14px;margin-top:20px}
+</style>
+<section id="decide">
+  <div class="wrap">
+    <h2>What's left to decide, and who decides</h2>
+    <ol>
+      <li><b>Will:</b> which groups to take. Each is a commit; cherry-pick the ones you want.</li>
+      <li><b>Will:</b> start new people on Basic logging, or ask at set-up? Are the seven symptoms right?</li>
+      <li><b>The advisor:</b> three form groups with Watery apart, or four? The nights and weight thresholds, which signs can be cleared, and whether fever and vomiting stay as prompts. The food pattern question above. A markup of the sample report.</li>
+      <li><b>Counsel:</b> Crohn's disease or ulcerative colitis on the gut history list.</li>
+      <li><b>Will and counsel:</b> license the Bristol numbers for the report from the Rome Foundation?</li>
+    </ol>
+    <p class="m">Once a group is taken: rebuild the prototype screens to match, then Figma, then the Word and Google Doc PRDs. Prototype only. Not for patients.</p>
+  </div>
+</section>
+
+<script>
+{
+  const row = (l, v, max, cls, us) => `<div class="br${us ? " us" : ""}"><span>${l}</span><div class="t"><div class="f${cls ? " sh" : ""}" style="width:${max ? (v / max) * 100 : 0}%"></div></div><span class="v">${v}</span></div>`;
+  const seven = [["Pellets", 0, 1], ["Hard", 0, 1], ["Firm", 7, 1], ["Formed", 15, 0, 1], ["Soft", 11, 0, 1], ["Loose", 5, 0, 1], ["Watery", 1, 1]];
+  const three = [["Harder", 0], ["Middle", 33], ["Looser", 6]];
+  document.getElementById("seven").innerHTML = seven.map(([l, v, sh, us]) => row(l, v, 39, v && sh, us)).join("");
+  document.getElementById("three").innerHTML = three.map(([l, v]) => row(l, v, 39)).join("");
+}
+</script>
+</body>
+</html>
