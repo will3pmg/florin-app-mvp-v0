@@ -53,3 +53,32 @@ Files: `handoff/prd/features/F1.js`, `F10.js`, `F11.js`, `handoff/prd/simple.js`
   days), a row on the Form page, and the clinician report (group 5).
 
 **Decide:** three groups with Watery counted apart, or four named groups? Ask the advisor which he'd rather read.
+
+### Group 3: Signs for a clinician
+
+Files: `handoff/prd/features/F14.js`, `F1.js`, `F3.js`, `handoff/prd/simple.js`
+
+- **Which signs prompt now.** The advisor's list: bright red blood in the stool (not only on the paper), a black or
+  tar-like stool, loose BMs waking someone at night for more than a few nights, and weight loss they didn't intend.
+- **The BM flag row gets four choices:** Red blood in the stool, Blood on the paper only, Mucus, Black or tar-like.
+  Red blood and black open the sheet as today. Paper only and mucus are noted for the report, with no sheet and no
+  Teal note, and today stays read against the usual.
+- **Nights are counted.** A new detail, "Woke me up to go". A Looser BM marked so counts one night; 3 of the last 7
+  nights opens the sheet. One or two nights go in the report. This separates a stomach bug from something that
+  persists.
+- **Weight from Apple Health.** With it connected, a drop of 5% or more over 6 months asks once whether it was meant.
+  No opens the sheet. Weight is never charted or scored.
+- **Any age.** No sign has an age threshold. (Colon cancer screening now starts at 45, not 50, but the app doesn't
+  screen; the signs prompt at every age.)
+- **Clear a sign once a clinician has looked at it.** "A clinician has looked at this", with what they found (optional:
+  Hemorrhoids, A small tear, Something else, Prefer not to say). That sign then saves with a quiet line and goes in the
+  report as seen; any other sign still prompts. Profile lists cleared signs with "Start prompting again". The
+  advisor's example: someone with known hemorrhoids who bleeds now and then.
+- **No screening suggestions.** The advisor was clear that a stool screening test is never a response to symptoms or
+  flags, and only fits people at average risk. Nothing in the sheet or the report suggests one.
+- **Kept until the advisor says otherwise:** fever and vomiting that won't stop still prompt.
+- **When the prototype is rebuilt:** CLAUDE.md's alarm rule, `L.ALARM` and work/behave.js's phrase lists change with
+  it.
+
+**Decide (the advisor's call):** the number of nights, the weight drop and window, which signs can be cleared, and
+whether fever and vomiting stay as prompts.

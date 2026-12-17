@@ -278,8 +278,9 @@ const GROUPS = [
     {
       id: "F14", name: "Signs for a clinician", pr: "P0", plan: "Free; report Member",
       bullets: [
-        "Blood, mucus or a black stool on a BM, or a sign written in a note, opens When to see a clinician.",
-        "The sign is named, primary care comes first, and there is a report to bring.",
+        "Red blood in the stool or a black stool, loose BMs waking someone 3 of 7 nights, or weight loss they didn't mean opens When to see a clinician.",
+        "Blood on the paper only and mucus go in the report, with no sheet.",
+        "A sign a clinician has looked at can be cleared, so it stops prompting.",
         "For the rest of that day, Today leads with a Teal note and today is read against nothing.",
         "Never interpreted, never red, never sent to the model."
       ],
@@ -288,9 +289,10 @@ const GROUPS = [
         "stop, weight loss, and waking at night to go. \"No blood\" clears it; \"Not sure if that was blood\" doesn't. " +
         "A reading next to a sign would look like an interpretation, so a flagged today has no within, no shift and " +
         "no count anywhere; FloraScore keeps its number and says \"Not read against your usual today\". Earlier " +
-        "flagged days keep their reading and a Teal mark. Signs are never locked behind membership.",
-      open: "The report is a placeholder everywhere it's offered. What should it hold for a first visit, and when is " +
-        "it built?"
+        "flagged days keep their reading and a Teal mark. Signs are never locked behind membership. Our GI advisor " +
+        "(Dec 13) named which signs prompt now and which go in the report, asked for prompts at any age, and for a " +
+        "way to clear a sign once a clinician has found its cause.",
+      open: "The thresholds are the advisor's to set: how many nights, what weight drop, which signs can be cleared."
     }
   ]],
   ["Account", [
