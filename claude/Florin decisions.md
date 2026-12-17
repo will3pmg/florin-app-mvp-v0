@@ -73,6 +73,13 @@ words a first-timer can pick, without waiting for a licence.
 **Open question:** Do we ask the Rome Foundation now for one licence covering the 1 to 7 numbers in clinician reports
 and a questionnaire for the pilot study?
 
+**Proposed, Dec 17 (GI advisor review, Dec 13): read C in three groups where a summary is wanted.** The advisor groups
+the seven into 3 or 4 bins in clinic. We propose Harder (Pellets, Hard), Middle (Firm, Formed, Soft) and Looser
+(Loose, Watery), with Watery also counted on its own in the clinician report. Logging stays at seven tiles, and the
+person's usual stays read on all seven steps: in the demo, Marcus has 7 Firm BMs in the last 30 days that sit outside
+his usual (Formed to Loose) and would disappear into Middle, and his 1 Watery BM would be lumped with 5 Loose ones. A
+step can always be grouped later; a group can never be split back into steps. See CHANGELOG.md, group 2.
+
 **Try it:** Decisions, Consistency. Switch between A, B and C, then tap plus to see the tiles. Today, History and
 Insights change with it. In A, the words under the numbers are stand-ins until we have the licensed wording.
 

@@ -60,7 +60,8 @@ const GROUPS = [
       para: "Logging is the habit everything else reads, so a usual BM takes two taps: plus, then the closest of seven " +
         "tiles. The current app's slider wasn't intuitive (Will, Oct 12). Each tile is a plain word with a one-line " +
         "hint, and each BM stores a step from 1 to 7, so a clinician report can show the number later; no number or " +
-        "scale name is ever on screen. Until the person has logged five BMs, a tile opens the form with that word " +
+        "scale name is ever on screen. Summaries and the clinician report read the steps in three groups (Harder, " +
+        "Middle, Looser), as our GI advisor reads them in clinic; the person's usual stays read on all seven. Until the person has logged five BMs, a tile opens the form with that word " +
         "picked, so they learn the words first. The form holds the day and time (now by default, up to a week back), " +
         "the word, the flag row (always open), Add details (folded: how it went, how long) and a note. Our GI advisor's " +
         "read (Dec 13): the risk is people not logging, not thin data, so extra fields stay optional and out of the way. " +
@@ -210,7 +211,8 @@ const GROUPS = [
         "One card per question, over 7, 30 or 90 days picked once at the top.",
         "FloraScore's big ring first, then Trend, Your days, Timing, Frequency, Form, Symptoms, Check-in and Patterns.",
         "Each card has Ask about this and a link to its detail page.",
-        "Timing and Frequency end on a note of the days outside the usual."
+        "Timing and Frequency end on a note of the days outside the usual.",
+        "Form adds a strip of the three groups, Harder, Middle and Looser, under its bars."
       ],
       para: "The brief's second goal is data that's easy to read, with an obvious way to go deeper. Insights answers " +
         "one question per card, each against the person's own usual, and every card reads the same facts, so cards, " +

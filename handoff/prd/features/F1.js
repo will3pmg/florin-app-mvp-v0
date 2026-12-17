@@ -38,7 +38,7 @@ module.exports = {
     ["Easy view on", "Plus is big labelled buttons, \"I had a BM\" first, and the form is four steps, one question each (F17). After five BMs a word still saves in one tap."]
   ],
   rules: [
-    "The tiles show words only. Each BM stores its step, 1 to 7; no number or scale name is ever on screen.",
+    "The tiles show words only. Each BM stores its step, 1 to 7; no number or scale name is ever on screen. Its group (Harder, steps 1 and 2; Middle, 3 to 5; Looser, 6 and 7) is worked out from the step for summaries and the clinician report, never stored or picked apart.",
     "A flag or a sign is named and sent to primary care, never read or interpreted, and never in red.",
     "A one-tap save happens only for today and only after five BMs; every other BM goes through Save."
   ],

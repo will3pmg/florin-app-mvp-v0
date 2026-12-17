@@ -35,3 +35,21 @@ Files: `handoff/prd/features/F1.js`, `F3.js`, `F16.js`, `handoff/prd/simple.js`,
   you didn't intend stays a sign for a clinician (group 3).
 
 **Decide:** does a new person start on Basic, or pick a style at set-up? Are the seven symptoms right?
+
+### Group 2: Consistency in three groups, where a summary is wanted
+
+Files: `handoff/prd/features/F1.js`, `F10.js`, `F11.js`, `handoff/prd/simple.js`, `claude/Florin decisions.md`
+(Consistency), `claude/Florin data viz.md`
+
+- **The groups:** Harder (Pellets, Hard: steps 1 and 2), Middle (Firm, Formed, Soft: 3 to 5), Looser (Loose, Watery:
+  6 and 7). The advisor groups the seven into 3 or 4 bins in clinic and wants the clinician report to do the same.
+  Watery is also counted on its own in the report, which gives the fourth bin without a fourth label.
+- **Logging stays at seven tiles.** Same taps either way, and a step can always be grouped later; a group can never be
+  split back into steps.
+- **The person's usual stays on seven steps.** In the demo, Marcus has 7 Firm BMs in the last 30 days outside his
+  usual (Formed to Loose). Read in groups, all 7 sit in Middle and the shift disappears. His 1 Watery BM would also be
+  lumped in with 5 Loose ones.
+- **Where the groups show:** a strip under the Form card's bars ("Harder 0 · Middle 34 · Looser 9" for Sarah, last 30
+  days), a row on the Form page, and the clinician report (group 5).
+
+**Decide:** three groups with Watery counted apart, or four named groups? Ask the advisor which he'd rather read.

@@ -915,6 +915,15 @@ own; Your days and one pattern are as they were. behave.js checks it in the bloc
 
 ---
 
+## Proposed, Dec 17: consistency in groups
+
+After the GI advisor review (Dec 13). The Form card and the Form page add one strip, the seven steps read in three
+groups: Harder (steps 1 and 2), Middle (3 to 5) and Looser (6 and 7). It is a count in the reading colour (Forest,
+Ray on dark), never Plum or Gold, since a group is not the usual and not a shift. The bars by word, the usual's
+bracket and the Gold for a BM outside the usual stay as they are, because the usual is read on the seven steps. Watery
+is named in the Looser label when any was logged ("Looser 6, 1 of them Watery"). The clinician report draws the same
+three groups a week at a time.
+
 ## Open calls
 
 1. **Data style.** Option 1: one look everywhere, the redrawn Florin charts, with Easy read in the Easy version (what
